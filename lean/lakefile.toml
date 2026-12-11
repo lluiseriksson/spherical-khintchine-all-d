@@ -1,0 +1,7 @@
+name = "SphericalKhintchineAllD"
+version = "1.0.0"
+defaultTargets = ["SphericalKhintchineAllD"]
+
+[[lean_lib]]
+name = "SphericalKhintchineAllD"
+roots = ["SphericalKhintchineAllD", "AuditAxioms"]

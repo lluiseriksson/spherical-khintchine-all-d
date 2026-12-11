@@ -1,0 +1,840 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Complete All-Dimension Sharp Negative-Moment Spherical Khintchine Inequalities, the Exact Exponential Haagerup Phase Transition p*(d), and Uniqueness of Polydisc Slicing},
+  pdfauthor={Lluis Eriksson},
+  pdfsubject={Convex Geometry, Probability in Banach Spaces, Harmonic Analysis}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\ntwo}{\mathrm{n2}}
+\newcommand{\norm}[1]{\left\|#1\right\|_2}
+
+\title{\textbf{Complete All-Dimension Sharp Negative-Moment Spherical Khintchine Inequalities, the Exact Exponential Haagerup Phase Transition $p_*(d)$, and Uniqueness of Polydisc Slicing}}
+
+\author{Lluis Eriksson}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\xi_1,\dots,\xi_n$ be independent random vectors uniformly distributed on the Euclidean unit sphere $S^{d-1}\subset\R^d$, and let $a=(a_1,\dots,a_n)\in S^{n-1}$. We resolve the sharp negative-moment spherical Khintchine inequality
+\[
+  \E\!\left[\norm{\sum_{i=1}^n a_i \xi_i}^{-p}\right]
+  \;\le\; \max\!\bigl(G(d,p),\;\ntwo(d,p)\bigr)
+\]
+across \emph{every} ambient dimension $d\ge 5$ and \emph{every} integrable exponent $p\in(0,d-1)$, where $G(d,p)=\E[\norm{G_d}^{-p}]$ for $G_d\sim\mathcal{N}(0,\frac{1}{d}I_d)$ and $\ntwo(d,p)=\E[\norm{(\xi_1+\xi_2)/\sqrt{2}}^{-p}]$. Together with the $d=3$ theorem of Chasapis--K\"onig--Tkocz (2021) and the $d=4$ theorem of Chasapis--Singh--Tkocz (2024), this completes the sharp negative-moment spherical Khintchine classification for every dimension $d\ge 3$ and closes the critical top-$3$ exponent window $p\in(d-4,d-1)$ where the bisubharmonicity method of Baernstein--Culverhouse (2002) fails.
+
+Our proof yields four interlocking results:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Exact phase transition and exponential collapse (Theorem~\ref{thm:phase}):} For every integer $d\ge 3$ (and every real $d\ge 4$), the ratio $R_d(p)=\ntwo(d,p)/G(d,p)$ equals $1$ at a \emph{unique} Haagerup phase-transition exponent $p_*(d)\in(0,d-1)$, proved via a Laplace sign-change integral. We establish \emph{polydisc-slicing uniqueness} for integers $d\ge 3$, $p_*(d)=d-2 \iff d=4$ (with $p_*(3)<1$ and $p_*(d)\in(d-2,d-1)$ strictly for all $d\ge 5$), and derive the exact exponential asymptotic law
+  \[
+    (d-1) - p_*(d) \;=\; \sqrt{\frac{d}{2\pi}}\left(\frac{2}{e}\right)^{d/2}\bigl(1 + O(d^{-1})\bigr)
+    \qquad (d\to\infty),
+  \]
+  supplemented by certified non-asymptotic exact-$\Q$ brackets in Appendix~\ref{app:tables}.
+  \item \emph{Complete heavy-weight regime $\max_i a_i^2\ge \tfrac{1}{2}$ (Theorem~\ref{thm:caseA}):} For $p\in[d-2,d-1)$ we give an elementary Gauss hypergeometric shell proof for all $d\ge 3$; for $p\in(d-4,d-2)$ we prove strict decrease on $[1,\infty)$ via Euler's integral representation, close all $d\ge 20$ analytically via $2^{p/2}<G(d,p)$, and certify $5\le d\le 19$ continuously in exact $\Q$ via global fourth-moment quadratic majorants.
+  \item \emph{Complete light-weight regime $\max_i a_i^2\le \tfrac{1}{2}$ (Theorem~\ref{thm:main}):} Combining a self-contained Sturm lower bound $j_{\nu,1}>\sqrt{\nu^2-\frac{1}{4}}+\frac{\pi}{2}$ ($d\ge 4$), a Liouville--Green Sonine--P\'olya Bessel envelope, a linearized-quartic Gamma bound, and an \emph{unconditional log-linearized convexity} inequality $(q/2)^{p/2}\le e^{p(q-2)/4}$, we obtain a completely explicit, quadrature-free analytic proof free of external Bessel-zero estimates for \emph{all} $d\ge 38$, a quadrature-free exact-$\Q$ closure for $21\le d\le 37$, and continuous exact-$\Q$ interval-box certificates over $[d-4,d-1)\times[2,\infty)$ for $5\le d\le 20$ using exact Bessel-derivative lobe maxima $M_2(d)=|\Lambda_d(j_1(d+2))|$ with explicit $\ge 0.4\%$ headroom on $[2,8]$.
+  \item \emph{Unified sharp polyball slicing (Corollary~\ref{cor:polyball}):} Specializing to $p=d-2=m$ places the polydisc slicing theorem of Oleszkiewicz--Pe\l czy\'nski ($m=2$, the unique coincidence $R_4(2)=1$) and the polyball slicing theorem of Brzezinski ($m\ge 3$, strict Gaussian dominance $R_{m+2}(m)<1$) within a single phase-transition framework.
+\end{enumerate}
+The finite-dimensional continuum enclosures ($5\le d\le 37$) are certified by an AST-pure zero-float exact-$\Q$ verifier (\texttt{verify\_zero\_\allowbreak float.py}, $12/12$ checks, documented in Appendices~\ref{app:tables}--\ref{app:kernel}), while the rational and algebraic side-conditions are machine-checked in \texttt{Init}-only Lean~4.36.0 ($60$ theorems, zero \texttt{sorry}, zero \texttt{Classical.\allowbreak choice}), both publicly archived under the MIT license at \texttt{https://github.com/\allowbreak lluiseriksson/\allowbreak spherical-khintchine-all-d}.
+\end{abstract}
+
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+Sharp Khintchine inequalities for sums of independent isotropic random vectors lie at the crossroads of probability in Banach spaces, harmonic analysis, and convex geometry \cite{Khintchine1923,Haagerup1981,Ball1986,LatalaOleszkiewicz1994,NazarovPodkorytov2000}. Given independent random vectors $\xi_1,\dots,\xi_n$ uniformly distributed on the Euclidean unit sphere $S^{d-1}\subset\R^d$ ($d\ge 2$) and deterministic unit weights $a=(a_1,\dots,a_n)\in S^{n-1}$ ($\sum_{i=1}^n a_i^2=1$), the central extremal problem for negative moments asks for the sharp upper bound on
+\[
+  I_{d,-p}(a) \;:=\; \E\!\left[\norm{\sum_{i=1}^n a_i \xi_i}^{-p}\right],
+  \qquad 0 < p < d - 1.
+\]
+The integrability threshold $p<d-1$ is sharp: for the two-point symmetric weight $a^{(2)}=(2^{-1/2},2^{-1/2},0,\dots,0)$, we have $\norm{(\xi_1+\xi_2)/\sqrt{2}}^2 = 1 + \langle \xi_1,\xi_2\rangle$, whose density near $0$ behaves like $t^{(d-3)/2}\,dt$, so $\E[\norm{(\xi_1+\xi_2)/\sqrt{2}}^{-p}]<\infty$ if and only if $p<d-1$.
+
+Two natural candidate extremizers compete across the range $p\in(0,d-1)$:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item the \emph{Gaussian limit} $a^{(\infty)}=\lim_{n\to\infty}(n^{-1/2},\dots,n^{-1/2})$, where $\sum_{i=1}^n a_i\xi_i \Rightarrow G_d\sim\mathcal{N}(0,\frac{1}{d}I_d)$ yields
+  \begin{equation}
+    G(d,p) \;:=\; \E\!\left[\norm{G_d}^{-p}\right]
+    \;=\; \left(\frac{d}{2}\right)^{p/2}\frac{\Gamma\!\bigl(\frac{d-p}{2}\bigr)}{\Gamma\!\bigl(\frac{d}{2}\bigr)};
+    \label{eq:G_def}
+  \end{equation}
+  \item the \emph{two-point weight} $a^{(2)}=(2^{-1/2},2^{-1/2},0,\dots,0)$, yielding
+  \begin{equation}
+    \ntwo(d,p) \;:=\; \E\!\left[\norm{\frac{\xi_1+\xi_2}{\sqrt{2}}}^{-p}\right]
+    \;=\; 2^{-p/2}\,\frac{\Gamma\!\bigl(\frac{d-1-p}{2}\bigr)\,\Gamma(d-1)}{\Gamma\!\bigl(\frac{d-1}{2}\bigr)\,\Gamma\!\bigl(d-1-\frac{p}{2}\bigr)}.
+    \label{eq:n2_def}
+  \end{equation}
+\end{itemize}
+(Formula~\eqref{eq:n2_def} follows in two lines because $(1+\langle\xi_1,\xi_2\rangle)/2\sim\mathrm{Beta}(\frac{d-1}{2},\frac{d-1}{2})$, so $\ntwo(d,p) = 2^{-p/2}\frac{\Gamma(d-1)}{\Gamma(\frac{d-1}{2})^2}\int_0^1 u^{\frac{d-1-p}{2}-1}(1-u)^{\frac{d-1}{2}-1}\,du$.)
+
+\subsection{Historical context and the open top-3 window in \texorpdfstring{$d\ge 5$}{d >= 5}}
+
+In dimension $d=1$ (Rademacher signs, where negative moments diverge for $p\ge 1$), Haagerup's landmark work \cite{Haagerup1981} established the sharp $L_p$ Khintchine constants and identified the phase transition $p_0\approx 1.84742$, while Ball \cite{Ball1986} introduced the Fourier--H\"older method to prove cube slicing via the $p=1$ integral. For $d=2$ (Steinhaus variables on $S^1$), K\"onig \cite{Konig2014} resolved the sharp positive-moment constants, whereas for negative moments $p\in(0,1)$ we prove in Remark~\ref{rem:d2} that $\ntwo(2,p)>G(2,p)$ throughout $(0,1)$ (no phase transition occurs at $d=2$).
+
+For higher-dimensional spheres $S^{d-1}$ ($d\ge 3$), the sharp negative-moment problem has a dramatic geometric significance: via the Koldobsky--Ball Fourier slicing formula, the single exponent $p=d-2$ governs maximal central hyperplane sections of the $m$-dimensional \emph{polyball} $(B_2^m)^n$ ($m=d-2$) \cite{OleszkiewiczPelczynski2000,Brzezinski2013}. Prior to the present work, the known sharp results for $I_{d,-p}(a)\le \max(G(d,p),\ntwo(d,p))$ stood as follows:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Baernstein--Culverhouse (2002) \cite{BaernsteinCulverhouse2002}:} For $d\ge 5$ and $0<p\le d-4$, the kernel $x\mapsto\norm{x}^{-p}$ is \emph{bisubharmonic}:
+  \begin{equation}
+    \Delta^2\!\bigl(\norm{x}^{-p}\bigr) \;=\; p(p+2)(d-2-p)(d-4-p)\,\norm{x}^{-p-4} \;\ge\; 0.
+    \label{eq:bilap}
+  \end{equation}
+  This gives $I_{d,-p}(a)\le G(d,p)$ directly for all $a\in S^{n-1}$ when $0<p\le d-4$, but fails strictly on $(d-4,d-2)$ (where $\Delta^2(\norm{x}^{-p})<0$) and misses the entire top-$3$ window $p\in(d-4,d-1)$ containing both the volume-slicing exponent $p=d-2$ and the phase transition $p_*(d)$.
+  \item \emph{Chasapis--K\"onig--Tkocz (2021) \cite{ChasapisKonigTkocz2021}:} Resolved $d=3$ ($S^2$) for all $p\in(0,2)$, locating the phase transition at $p_*(3)\approx 0.79337<1$.
+  \item \emph{Chasapis--Singh--Tkocz (2024) \cite{ChasapisSinghTkocz2024}:} Resolved $d=4$ ($S^3$) for all $p\in(0,3)$, discovering that the Haagerup phase transition occurs \emph{precisely} at the polydisc-slicing exponent $p_*(4)=2$ of Oleszkiewicz--Pe\l czy\'nski \cite{OleszkiewiczPelczynski2000}.
+  \item \emph{Brzezinski (2013) \cite{Brzezinski2013}:} Handled the isolated volume-slicing point $p=d-2$ for polyballs $(B_2^{d-2})^n$ ($d\ge 5$), leaving the entire continuum $p\in(d-4,d-1)$ and the phase-transition curve $p_*(d)$ open for all $d\ge 5$.
+\end{enumerate}
+
+\subsection{Main theorems}
+
+Define the exact two-point-to-Gaussian ratio
+\begin{equation}
+  R_d(p) \;:=\; \frac{\ntwo(d,p)}{G(d,p)}
+  \;=\; \frac{d^{-p/2}\,\Gamma\!\bigl(\frac{d}{2}\bigr)\,\Gamma(d-1)\,\Gamma\!\bigl(\frac{d-1-p}{2}\bigr)}
+             {\Gamma\!\bigl(\frac{d-1}{2}\bigr)\,\Gamma\!\bigl(\frac{d-p}{2}\bigr)\,\Gamma\!\bigl(d-1-\frac{p}{2}\bigr)},
+  \qquad d>2,\; p\in(0,d-1).
+  \label{eq:Rd_def}
+\end{equation}
+
+\begin{theorem}[Uniqueness of $p_*(d)$, Polydisc-Slicing Uniqueness, and Exact Exponential Collapse]
+\label{thm:phase}
+For every integer $d\ge 3$ and every real $d\ge 4$, the function $p\mapsto \ln R_d(p)$ on $(0,d-1)$ satisfies parts~(a) and~(c) below, while part~(b) holds for all integers $d\ge 3$:
+\begin{enumerate}[label=(\alph*),leftmargin=2.0em,itemsep=2pt]
+  \item \textbf{Unique phase transition:} $(\ln R_d)''(p)$ changes sign at most once on $(0,d-1)$, from negative to positive. Since $\ln R_d(0)=0$, $(\ln R_d)'(0)<0$, and $\lim_{p\to (d-1)^-}\ln R_d(p)=+\infty$, there exists a \emph{unique} $p_*(d)\in(0,d-1)$ such that $R_d(p)<1$ on $(0,p_*(d))$, $R_d(p_*(d))=1$, and $R_d(p)>1$ on $(p_*(d),d-1)$. Moreover, $R_d(p)$ is strictly quasiconvex (single-valley) on $(0,d-1)$, decreasing strictly on $(0,p_{\min}(d)]$ and increasing strictly on $[p_{\min}(d),d-1)$ (in particular, strictly increasing on $[p_*(d),d-1)$).
+  \item \textbf{Polydisc-slicing uniqueness:} Evaluating at the volume-slicing exponent $p=d-2$ gives
+  \[
+    R_d(d-2) \;=\; \frac{2^{d-2}\,\Gamma(d/2)}{d^{(d-2)/2}},
+  \]
+  which is strictly decreasing for all integers $d\ge 3$, with $R_3(1)=\sqrt{\pi/3}>1$, $R_4(2)=1$, and $R_5(3)=\frac{6}{5}\sqrt{\pi/5}<1$. Consequently,
+  \[
+    p_*(d) = d - 2 \;\iff\; d = 4,
+  \]
+  while $p_*(3)\in(0,1)$ and $p_*(d)\in(d-2,d-1)$ strictly for every integer $d\ge 5$.
+  \item \textbf{Exact exponential asymptotic law:} As $d\to\infty$, the upper gap $\varepsilon_d := (d-1) - p_*(d)$ collapses exponentially according to
+  \begin{equation}
+    (d-1) - p_*(d) \;=\; \sqrt{\frac{d}{2\pi}}\left(\frac{2}{e}\right)^{d/2}\!\Bigl(1 + O\!\bigl(d^{-1}\bigr)\Bigr).
+    \label{eq:pstar_asym}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Complete Heavy-Weight Regime $\max_i a_i^2 \ge \tfrac{1}{2}$]
+\label{thm:caseA}
+For every integer $d\ge 5$, every exponent $p\in(0,d-1)$, and every unit vector $a\in S^{n-1}$ with $\max_i a_i^2 \ge \tfrac{1}{2}$,
+\[
+  \E\!\left[\norm{\sum_{i=1}^n a_i \xi_i}^{-p}\right]
+  \;\le\; \max\!\bigl(G(d,p),\;\ntwo(d,p)\bigr).
+\]
+Specifically:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item for $p\in[d-2,d-1)$ (and all $d\ge 3$), $\E[\norm{\sum a_i\xi_i}^{-p}]\le (2a_1^2)^{-p/2}\ntwo(d,p)\le \ntwo(d,p)\le \max(G(d,p),\ntwo(d,p))$ via a three-line Gauss hypergeometric shell theorem (in fact strictly below $G(d,p)$ on $[d-2,p_*(d))$);
+  \item for $p\in(d-4,d-2)$ and all $d\ge 20$, $\E[\norm{\sum a_i\xi_i}^{-p}]\le a_1^{-p}\le 2^{p/2}<G(d,p)$ via a two-line Euler--Gauss monotonicity lemma;
+  \item for $p\in(d-4,d-2)$ and $5\le d\le 19$, the inequality holds with strict margin via global fourth-moment quadratic majorants certified continuously in exact $\Q$.
+\end{itemize}
+\end{theorem}
+
+\begin{theorem}[All-Dimension Sharp Negative-Moment Spherical Khintchine Inequality]
+\label{thm:main}
+For every integer $d\ge 5$, every $p\in(0,d-1)$, every $n\ge 1$, and every unit vector $a=(a_1,\dots,a_n)\in S^{n-1}$,
+\begin{equation}
+  \E\!\left[\norm{\sum_{i=1}^n a_i \xi_i}^{-p}\right]
+  \;\le\; \begin{cases}
+    G(d,p), & 0 < p \le p_*(d), \\[4pt]
+    \ntwo(d,p), & p_*(d) \le p < d - 1.
+  \end{cases}
+  \label{eq:main_khintchine}
+\end{equation}
+Combining Theorem~\ref{thm:main} with the $d=3$ result of \cite{ChasapisKonigTkocz2021} and the $d=4$ result of \cite{ChasapisSinghTkocz2024} establishes~\eqref{eq:main_khintchine} for \emph{every} integer dimension $d\ge 3$ and every $p\in(0,d-1)$.
+\end{theorem}
+
+\begin{corollary}[Unified Sharp Polyball Slicing for $(B_2^m)^n$]
+\label{cor:polyball}
+For every integer $m\ge 2$, every $n\ge 2$, and every unit vector $a\in S^{n-1}$ defining a codimension-$m$ central subspace $H_a=\{x=(x_1,\dots,x_n)\in(\R^m)^n : \sum_{i=1}^n a_i x_i = 0\}$ of the product of Euclidean unit balls $(B_2^m)^n\subset\R^{mn}$, the normalized section volume satisfies
+\[
+  \frac{\operatorname{vol}_{m(n-1)}\!\bigl((B_2^m)^n \cap H_a\bigr)}{\operatorname{vol}_m(B_2^m)^{n-1}}
+  \;=\; \E\!\left[\norm{\sum_{i=1}^n a_i \xi_i}^{-m}\right]
+  \;\le\; G(m+2,m)
+  \;=\; \frac{\bigl(\frac{m+2}{2}\bigr)^{m/2}}{\Gamma\!\bigl(\frac{m}{2}+1\bigr)},
+\]
+where $\xi_1,\dots,\xi_n\sim\mathrm{Unif}(S^{m+1})$ ($d=m+2$). (In the degenerate coordinate-axis case $a=\pm e_k$, $(B_2^m)^n\cap H_a$ is isometric to $(B_2^m)^{n-1}$ so both sides equal $1 < G(m+2,m)$ directly.) Moreover, the Gaussian bound strictly dominates the two-point diagonal slice for every $m\ge 3$ ($R_{m+2}(m)<1$, recovering Brzezinski \cite{Brzezinski2013}), with equality $R_{m+2}(m)=1$ if and only if $m=2$ (yielding the constant $G(4,2)=2$ of Oleszkiewicz--Pe\l czy\'nski \cite{OleszkiewiczPelczynski2000}; at $m=1$, $R_3(1)=\sqrt{\pi/3}>1$ yields Ball's cube-slicing constant $\ntwo(3,1)=\sqrt{2}$ \cite{Ball1986}).
+\end{corollary}
+
+\subsection{Proof architecture and epistemic transparency}
+
+To separate purely analytic arguments cleanly from finite-dimensional exact-$\Q$ interval certificates, Table~\ref{tab:architecture} summarizes the complete partition of $(d,p)$ across all $d\ge 5$. For \emph{every} $d\ge 38$ to infinity, the entire proof of Theorems~\ref{thm:phase}--\ref{thm:main} is purely analytic, hand-checkable, quadrature-free, and requires no external Bessel-zero estimates; the remaining finite window $5\le d\le 37$ is closed by exact-$\Q$ interval arithmetic whose complete kernel, schedules, and per-dimension bounds are documented in Appendices~\ref{app:tables}--\ref{app:kernel}.
+
+\begin{table}[ht]
+\centering
+\caption{Complete partition of all dimensions $d\ge 5$ and exponents $p\in(0,d-1)$ in the proof of Theorems~\ref{thm:phase}--\ref{thm:main}.}
+\label{tab:architecture}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\toprule
+\textbf{Regime} & \textbf{Parameter Range} & \textbf{Proof Method} & \textbf{Verification Mode} \\
+\midrule
+Theorem~\ref{thm:phase} & All $d\ge 3$, $p\in(0,d-1)$ & Laplace sign-change + Cauchy--Schwarz + Stirling & Pure analytic + \texttt{C02,C03} \\
+All $a\in S^{n-1}$ & $d\ge 5$, $p\in(0,d-4]$ & Bisubharmonicity $\Delta^2(\norm{x}^{-p})\ge 0$ \cite{BaernsteinCulverhouse2002} & Pure analytic + Lean \texttt{th04} \\
+Case A ($\max a_i^2\ge\frac{1}{2}$) & $d\ge 3$, $p\in[d-2,d-1)$ & 3-line Gauss hypergeometric shell theorem & Pure analytic + Lean \texttt{th11} \\
+Case A ($\max a_i^2\ge\frac{1}{2}$) & $d\ge 20$, $p\in(d-4,d-2)$ & 2-line Euler decrease + $2^{p/2}<G(d,p)$ & Pure analytic + \texttt{C04} \\
+Case A ($\max a_i^2\ge\frac{1}{2}$) & $5\le d\le 19$, $p\in(d-4,d-2)$ & Global 4th-moment quadratic majorants & Exact-$\Q$ continuum (\texttt{C04}) \\
+Case B ($\max a_i^2\le\frac{1}{2}$) & $d\ge 38$, $p\in(d-4,d-1)$ & Sturm + Liouville--Green + Lin.\ Gamma + Robbins & Pure analytic, 0-int.\ (\texttt{C05}) \\
+Case B ($\max a_i^2\le\frac{1}{2}$) & $21\le d\le 37$, $p\in(d-4,d-1)$ & Exact-$\Q$ $j_{\nu,1}^-$ + Lin.\ Gamma + L.--G.\ envelope & Exact-$\Q$, 0-int.\ (\texttt{C06,C07}) \\
+Case B ($\max a_i^2\le\frac{1}{2}$) & $5\le d\le 20$, $p\in(d-4,d-1)$ & 1-zero Rayleigh + Uncond.\ Convexity + 3-lobe & Exact-$\Q$ continuum (\texttt{C08,C09}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =============================================================================
+\section{Proof of Theorem~\ref{thm:phase}: Uniqueness, Polydisc Slicing, and Exponential Collapse}
+\label{sec:phase}
+
+\subsection{Part (a): Four-line Laplace sign-change proof of uniqueness}
+
+\begin{proof}[Proof of Theorem~\ref{thm:phase}(a)]
+Taking logarithms of~\eqref{eq:Rd_def} and differentiating twice in $p\in(0,d-1)$, we write $x:=\frac{d-1-p}{2}>0$ and apply the classical trigamma representation $\psi'(z)=\int_0^\infty \frac{t e^{-zt}}{1-e^{-t}}\,dt$ ($z>0$) \cite{AndrewsAskeyRoy1999}:
+\begin{align}
+  \frac{d^2}{dp^2}\ln R_d(p)
+  &= \frac{1}{4}\!\left[\psi'(x) - \psi'\!\left(x+\frac{1}{2}\right) - \psi'\!\left(x+\frac{d-1}{2}\right)\right] \nonumber \\
+  &= \frac{1}{4}\int_0^\infty \frac{t\, e^{-xt}}{1-e^{-t}}\,w_d(t)\,dt,
+  \qquad w_d(t) \;:=\; 1 - e^{-t/2} - e^{-(d-1)t/2}.
+  \label{eq:laplace_d2}
+\end{align}
+For every $d>2$, $w_d(t)$ is strictly increasing on $[0,\infty)$ with $w_d(0)=-1$ and $\lim_{t\to\infty} w_d(t)=+1$, so $w_d$ has a unique positive zero $t_0=t_0(d)>0$. Define $H_d(x):=4 e^{x t_0}\frac{d^2}{dp^2}\ln R_d(p)$. Differentiating under the integral sign gives
+\[
+  H_d'(x) \;=\; \int_0^\infty \frac{t\, e^{-x(t-t_0)}}{1-e^{-t}}\,(t_0 - t)\,w_d(t)\,dt \;<\; 0,
+\]
+because $(t_0 - t)w_d(t)<0$ for every $t\in(0,\infty)\setminus\{t_0\}$. Since $x=\frac{d-1-p}{2}$ decreases strictly with $p$, $p\mapsto H_d(\frac{d-1-p}{2})$ is strictly increasing on $(0,d-1)$. Because $e^{x t_0}>0$, it follows that $(\ln R_d)''(p)$ changes sign at most once on $(0,d-1)$, from negative to positive.
+
+Next we verify the boundary signs. Clearly $\ln R_d(0)=0$, and as $p\to (d-1)^-$, $\Gamma(\frac{d-1-p}{2})\sim\frac{2}{d-1-p}\to+\infty$ while every other factor in~\eqref{eq:Rd_def} remains finite and positive, so $\lim_{p\to(d-1)^-}\ln R_d(p)=+\infty$. At $p=0$, Legendre's duplication formula $\psi(d-1)=\ln 2 + \frac{1}{2}\psi(\frac{d-1}{2})+\frac{1}{2}\psi(\frac{d}{2})$ yields, with $z:=d/2$,
+\begin{align}
+  (\ln R_d)'(0)
+  &= -\frac{1}{2}\ln d - \frac{1}{2}\psi\!\left(z-\frac{1}{2}\right) + \frac{1}{2}\psi(z) + \frac{1}{2}\psi(d-1) \nonumber \\
+  &= \frac{1}{2}\bigl(\psi(z) - \ln z\bigr) + \frac{1}{4}\!\left(\psi(z) - \psi\!\left(z-\frac{1}{2}\right)\right).
+  \label{eq:dlnR_0}
+\end{align}
+For every $z>0$, the integral identity $\psi(z)-\ln z = -\int_0^\infty (\frac{1}{1-e^{-t}}-\frac{1}{t})e^{-zt}\,dt$ together with $\frac{1}{1-e^{-t}}-\frac{1}{t}>\frac{1}{2}$ ($t>0$) gives $\psi(z)-\ln z < -\frac{1}{2z}$. On the other hand, for every $s>\frac{1}{2}$, telescoping $\frac{1}{(s+n)^2} < \frac{1}{(s+n-\frac{1}{2})(s+n+\frac{1}{2})} = \frac{1}{s+n-\frac{1}{2}}-\frac{1}{s+n+\frac{1}{2}}$ yields $\psi'(s)=\sum_{n=0}^\infty(s+n)^{-2}<\frac{1}{s-\frac{1}{2}}$. Integrating over $s\in[z-\frac{1}{2},z]$ for $z\ge 2$ ($d\ge 4$) gives
+\[
+  \psi(z) - \psi\!\left(z-\frac{1}{2}\right)
+  \;<\; \ln\!\left(\frac{z-\frac{1}{2}}{z-1}\right)
+  \;=\; \ln\!\left(1+\frac{1}{2z-2}\right)
+  \;<\; \frac{1}{2z-2} \;\le\; \frac{1}{z},
+\]
+so $(\ln R_d)'(0) < -\frac{1}{4z} + \frac{1}{4z} = 0$ for every real $d\ge 4$. At $d=3$ ($z=3/2$), exact digamma evaluation gives $(\ln R_3)'(0)=\frac{3-\gamma-2\ln 2-\ln 3}{2}\approx -0.03106<0$.
+
+Finally, since $\ln R_d(0)=0$, $(\ln R_d)'(0)<0$, $\ln R_d((d-1)^-)=+\infty$, and $(\ln R_d)''$ changes sign at most once from $-$ to $+$, $(\ln R_d)'$ vanishes at a unique point $p_{\min}(d)\in(0,d-1)$, is strictly negative on $[0,p_{\min}(d))$, and is strictly positive on $(p_{\min}(d),d-1)$. Therefore $\ln R_d(p)$ decreases strictly from $0$ to $\ln R_d(p_{\min})<0$ on $[0,p_{\min}(d)]$, and increases strictly from $\ln R_d(p_{\min})<0$ to $+\infty$ on $[p_{\min}(d),d-1)$, crossing $0$ at a unique root $p_*(d)\in(p_{\min}(d),d-1)$.
+\end{proof}
+
+\begin{remark}[Why $d=2$ has no negative-moment phase transition]
+\label{rem:d2}
+Substituting $z=1$ ($d=2$, Steinhaus variables on $S^1$) into~\eqref{eq:dlnR_0} gives $(\ln R_2)'(0) = \frac{1}{2}(-\gamma) + \frac{1}{4}(2\ln 2) = \frac{\ln 2 - \gamma}{2} \approx +0.0580 > 0$. Moreover, evaluating~\eqref{eq:laplace_d2} at $d=2$, $p=0$ ($x=\frac{1}{2}$) yields
+\[
+  (\ln R_2)''(0)
+  \;=\; \frac{1}{4}\!\left(\psi'\!\left(\frac{1}{2}\right) - 2\psi'(1)\right)
+  \;=\; \frac{1}{4}\!\left(\frac{\pi^2}{2} - \frac{\pi^2}{3}\right)
+  \;=\; \frac{\pi^2}{24} \;>\; 0
+\]
+(Lean \texttt{th59}). Since $w_2(t)=1-2e^{-t/2}$ still changes sign once from $-$ to $+$, the same auxiliary function $H_2(x)$ is strictly decreasing in $x$, so $(\ln R_2)''(p)$ can change sign at most once from $-$ to $+$ on $[0,1)$. Being strictly positive at $p=0$ therefore forces $(\ln R_2)''(p)>0$ (strict convexity) on \emph{all} of $[0,1)$. Combined with $\ln R_2(0)=0$ and $(\ln R_2)'(0)>0$, this gives $(\ln R_2)'(p)>0$ and hence $R_2(p)>1$ throughout $(0,1)$, explaining cleanly why the Haagerup phase transition first appears at $d=3$.
+\end{remark}
+
+\subsection{Part (b): Polydisc-slicing uniqueness at \texorpdfstring{$d=4$}{d = 4}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:phase}(b)]
+Setting $p=d-2$ in~\eqref{eq:Rd_def}, the factors $\Gamma(d-1-p/2)=\Gamma(d/2)$, $\Gamma((d-p)/2)=\Gamma(1)=1$, and Legendre's duplication formula $\Gamma(d-1)/\Gamma(\frac{d-1}{2}) = 2^{d-2}\pi^{-1/2}\Gamma(d/2)$ together with $\Gamma(1/2)=\pi^{1/2}$ simplify directly to
+\[
+  R_d(d-2) \;=\; d^{-(d-2)/2}\,\Gamma\!\left(\frac{d}{2}\right)\cdot \frac{2^{d-2}}{\sqrt{\pi}}\cdot\sqrt{\pi}\cdot \frac{1}{1}
+  \;=\; \frac{2^{d-2}\,\Gamma(d/2)}{d^{(d-2)/2}}.
+\]
+Direct evaluation gives $R_3(1) = \frac{2\,\Gamma(3/2)}{\sqrt{3}} = \sqrt{\frac{\pi}{3}} > 1$, $R_4(2) = \frac{4\,\Gamma(2)}{4} = 1$, and $R_5(3) = \frac{8\cdot\frac{3}{4}\sqrt{\pi}}{5^{3/2}} = \frac{6}{5}\sqrt{\frac{\pi}{5}} < 1$ (since $R_5(3)^2 = \frac{36\pi}{125} < \frac{36\cdot 3.15}{125} = 0.9072 < 1$).
+
+To prove strict decrease for all $d\ge 5$, apply Cauchy--Schwarz to $\Gamma(x+\frac{1}{2}) = \int_0^\infty t^{x-1/2}e^{-t}\,dt \le \sqrt{\Gamma(x)\Gamma(x+1)} = \sqrt{x}\,\Gamma(x)$ at $x=d/2$:
+\[
+  \frac{R_{d+1}(d-1)}{R_d(d-2)}
+  \;=\; \frac{2\,\Gamma\!\bigl(\frac{d+1}{2}\bigr)}{\Gamma\!\bigl(\frac{d}{2}\bigr)}\cdot\frac{d^{(d-2)/2}}{(d+1)^{(d-1)/2}}
+  \;\le\; \sqrt{2}\left(\frac{d}{d+1}\right)^{(d-1)/2}
+  \;=\; \sqrt{\frac{2}{(1+1/d)^{d-1}}}.
+\]
+For every integer $d\ge 5$, $(1+1/d)^{d-1}$ is strictly increasing with $(6/5)^4 = 1296/625 = 2.0736 > 2$, so $R_{d+1}(d-1)/R_d(d-2) < 1$ for every $d\ge 5$ (and $R_3(1)>R_4(2)>R_5(3)$ directly). By part~(a), $R_d(d-2)=1\iff d=4$, while $R_3(1)>1\implies p_*(3)<1$ and $R_d(d-2)<1\implies p_*(d)>d-2$ for all $d\ge 5$.
+\end{proof}
+
+\subsection{Part (c): Exact exponential asymptotic law}
+
+\begin{proof}[Proof of Theorem~\ref{thm:phase}(c)]
+Set $p = d - 1 - \varepsilon$ with $\varepsilon\in(0,1)$ and rewrite~\eqref{eq:Rd_def} using Legendre's duplication formula $\Gamma(d-1)/\Gamma(\frac{d-1}{2}) = 2^{d-2}\pi^{-1/2}\Gamma(d/2)$:
+\begin{equation}
+  R_d(d-1-\varepsilon)
+  \;=\; \frac{2^{d-2}}{\sqrt{\pi}}\, d^{-(d-1-\varepsilon)/2}\,
+        \frac{\Gamma\!\bigl(\frac{d}{2}\bigr)^2}{\Gamma\!\bigl(\frac{d-1+\varepsilon}{2}\bigr)}\cdot
+        \frac{\Gamma\!\bigl(\frac{\varepsilon}{2}\bigr)}{\Gamma\!\bigl(\frac{1+\varepsilon}{2}\bigr)}.
+  \label{eq:Rd_eps_exact}
+\end{equation}
+Let $A_d := \frac{2^{d-2}}{\sqrt{\pi}}\,d^{-(d-1)/2}\,\frac{\Gamma(d/2)^2}{\Gamma((d-1)/2)}\cdot\frac{2}{\sqrt{\pi}}$. By Binet's first integral for $\ln\Gamma$ (extending Robbins's factorial bounds \cite{Robbins1955} to all real $x>0$ \cite{AndrewsAskeyRoy1999}), for every $x>0$,
+\begin{equation}
+  \sqrt{\frac{2\pi}{x}}\left(\frac{x}{e}\right)^x
+  \;\le\; \Gamma(x)
+  \;\le\; \sqrt{\frac{2\pi}{x}}\left(\frac{x}{e}\right)^x e^{1/(12x)}.
+  \label{eq:robbins}
+\end{equation}
+Applying~\eqref{eq:robbins} to $\Gamma(d/2)$ and $\Gamma((d-1)/2)$ yields $\Gamma(d/2)/\Gamma((d-1)/2) = \sqrt{\frac{d}{2}}(1+O(d^{-1}))$ and $\Gamma(d/2)=\sqrt{\frac{4\pi}{d}}(\frac{d}{2e})^{d/2}(1+O(d^{-1}))$, so
+\[
+  \frac{\Gamma(d/2)^2}{\Gamma((d-1)/2)} \;=\; \sqrt{2\pi}\left(\frac{d}{2e}\right)^{d/2}\!\bigl(1+O(d^{-1})\bigr).
+\]
+Substituting into $A_d$ gives exact cancellation of $d^{d/2}$ and $\sqrt{\pi}$:
+\[
+  A_d \;=\; \frac{2^{d-2}\cdot 2\cdot\sqrt{2\pi}}{\pi}\,d^{1/2}\,(2e)^{-d/2}\bigl(1+O(d^{-1})\bigr)
+      \;=\; \sqrt{\frac{d}{2\pi}}\left(\frac{2}{e}\right)^{d/2}\!\bigl(1+O(d^{-1})\bigr).
+\]
+Uniformly for $\varepsilon\in(0,\frac{1}{2})$, we have $d^{\varepsilon/2}\Gamma(\frac{d-1}{2})/\Gamma(\frac{d-1+\varepsilon}{2}) = 2^{\varepsilon/2}(1+O(\varepsilon/d))$ and $\frac{\varepsilon}{2}\Gamma(\frac{\varepsilon}{2})/\Gamma(\frac{1+\varepsilon}{2}) = \pi^{-1/2}(1+O(\varepsilon))$, so~\eqref{eq:Rd_eps_exact} becomes
+\[
+  R_d(d-1-\varepsilon) \;=\; \frac{A_d}{\varepsilon}\,\bigl(1 + O(\varepsilon)\bigr).
+\]
+Solving $R_d(d-1-\varepsilon_d)=1$ therefore yields $\varepsilon_d = A_d(1+O(A_d)) = \sqrt{\frac{d}{2\pi}}(2/e)^{d/2}(1+O(d^{-1}))$.
+\end{proof}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig1_phase_transition_exponential.png}
+  \caption{(a) Exact Haagerup phase-transition curve $p_*(d)/(d-1)$ across $d=3,\dots,24$, highlighting the critical top-$3$ window $(d-4,d-1)$ and the unique volume-slicing coincidence $p_*(4)=2$ at $d=4$. (b) Semi-log plot of the exponential gap $(d-1)-p_*(d)$ against the exact leading asymptotic law $\sqrt{d/(2\pi)}(2/e)^{d/2}$ of Theorem~\ref{thm:phase}(c), with inset showing convergence of the ratio to $1$.}
+  \label{fig:phase}
+\end{figure}
+
+% =============================================================================
+\section{Proof of Theorem~\ref{thm:caseA}: Complete Heavy-Weight Regime}
+\label{sec:caseA}
+
+Without loss of generality assume $a_1^2=\max_i a_i^2\ge\frac{1}{2}$ and $a_1>0$ (by rotational symmetry $\xi_1\stackrel{d}{=}-\xi_1$), and set $W := \sum_{i=2}^n a_i \xi_i$, which is independent of $\xi_1$ and satisfies $\E[\norm{W}^2] = 1 - a_1^2$ and
+\begin{equation}
+  \E\!\left[\norm{W}^4\right]
+  \;=\; \sum_{i=2}^n a_i^4 + 2\left(1 + \frac{2}{d}\right)\sum_{2\le i<j\le n} a_i^2 a_j^2
+  \;=\; \left(1 + \frac{2}{d}\right)(1 - a_1^2)^2 - \frac{2}{d}\sum_{i=2}^n a_i^4.
+  \label{eq:W_fourth}
+\end{equation}
+In particular, $\E[\norm{W}^4] \le (1 + \frac{2}{d})(1 - a_1^2)^2$.
+(Here we used $\E[\langle \xi_i,\xi_j\rangle^2] = 1/d$ for $i\neq j$, so $\E[\norm{W}^4] = \sum a_i^4 + 2\sum_{i<j} a_i^2 a_j^2(1 + \frac{2}{d})$.)
+Conditioning on $W$ and letting $u := \norm{W}^2/a_1^2 \ge 0$, rotational invariance of $\xi_1$ yields
+\begin{equation}
+  \E_{\xi_1}\!\left[\norm{a_1\xi_1 + W}^{-p}\right]
+  \;=\; a_1^{-p}\,\Phi_{d,-p}(u),
+  \qquad
+  \Phi_{d,-p}(u) \;:=\; \E_{\xi_1}\!\left[\bigl(1 + u + 2\sqrt{u}\,\xi_{1,1}\bigr)^{-p/2}\right].
+  \label{eq:Phi_def}
+\end{equation}
+By the classical Gegenbauer/hypergeometric expansion of the Poisson-type kernel on $S^{d-1}$ \cite{AndrewsAskeyRoy1999},
+\begin{equation}
+  \Phi_{d,-p}(u) \;=\; \begin{cases}
+    {}_2F_1\!\left(\dfrac{p}{2},\,\dfrac{p-d+2}{2};\,\dfrac{d}{2};\,u\right), & 0\le u\le 1, \\[10pt]
+    u^{-p/2}\,{}_2F_1\!\left(\dfrac{p}{2},\,\dfrac{p-d+2}{2};\,\dfrac{d}{2};\,\dfrac{1}{u}\right), & u\ge 1,
+  \end{cases}
+  \label{eq:Phi_2F1}
+\end{equation}
+with $\Phi_{d,-p}(1) = \E[\norm{\xi_1+e_1}^{-p}] = 2^{-p/2}\ntwo(d,p) =: \theta(d,p)$ by continuity at $u=1$ (Gauss summation).
+
+\subsection{Three-line Gauss hypergeometric shell theorem for \texorpdfstring{$p\in[d-2,d-1)$}{p in [d-2, d-1)}}
+
+\begin{lemma}[Gauss Hypergeometric Shell Theorem]
+\label{lem:shell}
+For every $d\ge 3$, every $p\in[d-2,d-1)$, and every $u\ge 0$, $\Phi_{d,-p}(u)\le \Phi_{d,-p}(1) = 2^{-p/2}\ntwo(d,p)$. Consequently, for every $a\in S^{n-1}$ with $a_1^2\ge\frac{1}{2}$,
+\[
+  I_{d,-p}(a) \;\le\; a_1^{-p}\cdot 2^{-p/2}\ntwo(d,p) \;=\; (2a_1^2)^{-p/2}\,\ntwo(d,p) \;\le\; \ntwo(d,p).
+\]
+\end{lemma}
+\begin{proof}
+Set $\beta:=\frac{p-d+2}{2}$. Since $p\ge d-2$, we have $\beta\ge 0$, so every Pochhammer coefficient $\frac{(p/2)_k(\beta)_k}{k!(d/2)_k}$ in~\eqref{eq:Phi_2F1} is nonnegative (Lean \texttt{th11}). Hence on $[0,1]$, $\Phi_{d,-p}(u)$ is nondecreasing and $\Phi_{d,-p}(u)\le \Phi_{d,-p}(1)$; on $[1,\infty)$, both $u^{-p/2}$ and ${}_2F_1(\frac{p}{2},\beta;\frac{d}{2};u^{-1})$ are nonincreasing in $u$, so $\Phi_{d,-p}(u)\le \Phi_{d,-p}(1)$.
+\end{proof}
+
+\subsection{Two-line Euler--Gauss monotonicity and global closure for \texorpdfstring{$p\in(d-4,d-2)$}{p in (d-4, d-2)}}
+
+\begin{lemma}[Euler--Gauss Monotonicity and Concavity on $(d-4,d-2)$]
+\label{lem:euler_mon}
+For every $d\ge 4$ and every $p\in(d-4,d-2)$:
+\begin{enumerate}[label=(\alph*),leftmargin=2.0em,itemsep=2pt]
+  \item Every $k\ge 1$ Taylor coefficient of $\Phi_{d,-p}(u)$ on $[0,1]$ is strictly negative; thus $\Phi_{d,-p}$ is strictly decreasing and strictly concave on $[0,1]$, with $\Phi_{d,-p}(0)=1$ and $-\Phi_{d,-p}'(0) = c_1(0) := \frac{p(d-2-p)}{2d} > 0$.
+  \item On $[1,\infty)$, $\Phi_{d,-p}(u)$ is strictly decreasing, so $\Phi_{d,-p}(u)\le\Phi_{d,-p}(1)=\theta(d,p)<1$ and $\Phi_{d,-p}(u)\le u^{-p/2}(1 - c_1(0)/u)$ for all $u\ge 1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Since $d-4<p<d-2$, we have $\beta=\frac{p-d+2}{2}\in(-1,0)$, so $(\beta)_1=\beta<0$ while $(\beta+j)>0$ for every $j\ge 1$ (Lean \texttt{th12, th13}). Hence $(\beta)_k<0$ for every $k\ge 1$, making every $k\ge 1$ coefficient of ${}_2F_1(\frac{p}{2},\beta;\frac{d}{2};u)$ strictly negative.
+
+(b) Write $v=1/u\in(0,1]$ so $\Phi_{d,-p}(1/v)=v^{p/2}{}_2F_1(\frac{p}{2},\beta;\frac{d}{2};v)$. Differentiating term-by-term gives
+\[
+  \frac{d}{dv}\!\left[v^{p/2}\,{}_2F_1\!\left(\frac{p}{2},\beta;\frac{d}{2};v\right)\right]
+  \;=\; \frac{p}{2}\,v^{p/2-1}\,{}_2F_1\!\left(\frac{p}{2}+1,\beta;\frac{d}{2};v\right).
+\]
+Because $\frac{d}{2} > \frac{p}{2}+1 > 0$ (as $p<d-2$, Lean \texttt{th08}), Euler's integral representation \cite{AndrewsAskeyRoy1999} applies directly:
+\[
+  {}_2F_1\!\left(\frac{p}{2}+1,\beta;\frac{d}{2};v\right)
+  \;=\; \frac{\Gamma(d/2)}{\Gamma(\frac{p}{2}+1)\,\Gamma(\frac{d-2-p}{2})}
+        \int_0^1 t^{p/2}\,(1-t)^{\frac{d-4-p}{2}}\,(1-vt)^{\frac{d-2-p}{2}}\,dt \;>\; 0
+\]
+for all $v\in[0,1]$. Thus $v\mapsto \Phi_{d,-p}(1/v)$ is strictly increasing on $(0,1]$, i.e.\ $\Phi_{d,-p}(u)$ is strictly decreasing on $[1,\infty)$. The bound $\Phi_{d,-p}(u)\le u^{-p/2}(1-c_1(0)/u)$ follows immediately from dropping all $k\ge 2$ negative terms in~\eqref{eq:Phi_2F1}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:caseA}]
+For $0<p\le d-4$, Baernstein--Culverhouse \cite{BaernsteinCulverhouse2002} gives $I_{d,-p}(a)\le G(d,p)$ for all $a\in S^{n-1}$. For $p\in[d-2,d-1)$, Lemma~\ref{lem:shell} closes all $d\ge 3$ (giving $I_{d,-p}(a)\le\ntwo(d,p)\le\max(G,\ntwo)$). It remains to prove $I_{d,-p}(a)\le G(d,p)$ for $p\in(d-4,d-2)$ and $a_1^2\ge\frac{1}{2}$.
+
+\smallskip\noindent\textbf{Subcase 1: All $d\ge 20$ (analytic closure).}
+By Lemma~\ref{lem:euler_mon}, $\Phi_{d,-p}(u)\le\Phi_{d,-p}(0)=1$ for all $u\ge 0$, so $I_{d,-p}(a)\le a_1^{-p}\le 2^{p/2}$. Because $\frac{d}{dp}\ln G(d,p) = \frac{1}{2}\bigl(\ln(d/2)-\psi((d-p)/2)\bigr) > \frac{1}{2}\bigl(\ln(d/2)-\ln((d-p)/2)\bigr)>0$ on $(0,d-2)$, $p\mapsto G(d,p)$ is strictly increasing on $[d-4,d-2]$, while $G(d,d-4)/2^{(d-4)/2} = (d/4)^{(d-4)/2}/\Gamma(d/2)$ satisfies at $d=20$ and $d=21$:
+\[
+  \frac{G(20,16)}{2^8} = \frac{10^8}{256\cdot 9!} = \frac{100{,}000{,}000}{92{,}897{,}280} > 1,
+  \qquad
+  \frac{G(21,17)}{2^{17/2}} > 1 \quad (\text{check \texttt{C04}}).
+\]
+For every $d\ge 10$, the two-step ratio satisfies
+\begin{align*}
+  \frac{G(d+2,d-2)/2^{(d-2)/2}}{G(d,d-4)/2^{(d-4)/2}}
+  &= \frac{d+2}{2d}\left(1+\frac{2}{d}\right)^{(d-4)/2}
+  \;\ge\; \frac{d+2}{2d}\left(1 + \frac{d-4}{d} + \frac{(d-4)(d-6)}{2d^2}\right) \\
+  &= \frac{4d^3 + (d^3 - 8d^2 - 12d + 48)}{4d^3} \;>\; 1,
+\end{align*}
+formalized for all $d\ge 10$ in Lean \texttt{th27}. Furthermore, for every $d\ge 9$ and $p\in[d-4,d-2]$, since $\frac{d-p}{2}\le 2 < \frac{d}{4}$ and $\psi(s)<\ln s$,
+\[
+  \frac{d}{dp}\ln\!\left(\frac{G(d,p)}{2^{p/2}}\right)
+  \;=\; \frac{1}{2}\!\left(\ln\frac{d}{4} - \psi\!\left(\frac{d-p}{2}\right)\right)
+  \;>\; \frac{1}{2}\!\left(\ln\frac{d}{4} - \ln 2\right)
+  \;>\; 0.
+\]
+Thus $G(d,p)/2^{p/2}\ge G(d,d-4)/2^{(d-4)/2} > 1$ for \emph{every} $d\ge 20$ and \emph{every} $p\in[d-4,d-2]$, closing Case~A for all $d\ge 20$ in two lines.
+
+\smallskip\noindent\textbf{Subcase 2: Finite dimensions $5\le d\le 19$ (global fourth-moment quadratic majorants).}
+Set $t := (1-a_1^2)/a_1^2 \in [0,1]$, so $a_1^{-p}=(1+t)^{p/2}$, $\E[u]=t$, and by~\eqref{eq:W_fourth}, $\E[u^2]\le (1+\frac{2}{d})t^2$. For any $u_0\in[0,1)$, concavity of $\Phi_{d,-p}$ on $[0,1]$ gives the tangent line $\Phi_{d,-p}(u)\le A - c_1 u$ on $[0,1]$ where $c_1=-\Phi_{d,-p}'(u_0)>0$ and $A=\Phi_{d,-p}(u_0)+c_1 u_0$. Choosing $c_2\ge 0$ so that $Q(u):=A - c_1 u + c_2 u^2 \ge \min(\theta(d,p),\,u^{-p/2}(1-c_1(0)/u))$ for all $u\ge 1$ guarantees $\Phi_{d,-p}(u)\le Q(u)$ on \emph{all} of $[0,\infty)$ (Figure~\ref{fig:caseA}(a)), whence
+\begin{equation}
+  I_{d,-p}(a)
+  \;=\; (1+t)^{p/2}\,\E\!\left[\Phi_{d,-p}(u)\right]
+  \;\le\; (1+t)^{p/2}\!\left(A - c_1 t + c_2\!\left(1+\frac{2}{d}\right)t^2\right).
+  \label{eq:caseA_quad}
+\end{equation}
+To certify~\eqref{eq:caseA_quad} continuously over a $p$-box $[p_a,p_b]\subset(d-4,d-2)$ in exact $\Q$ (check \texttt{C04}), we first note the exact identity $2^{(d-2)/2}/G(d,d-2) = R_d(d-2) < 1$ for every $d\ge 5$ (Theorem~\ref{thm:phase}(b)); by continuity, the fast path $2^{p_b/2} < G(d,p_a)$ (from $\Phi_{d,-p}\le 1$) always closes any sufficiently refined top box touching $p_b=d-2$, so every remaining box satisfies $p_b<d-2$ and $\theta^+<1$:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item For $8\le d\le 19$, we use the closed-form $u_0=0$ tangent ($A=1$, $c_1=c_1(0)$, $c_2 = c_1^2/(4(1-\theta))$, which satisfies $\min_{u\in\R}Q(u)=\theta$ by completing the square, Lean \texttt{th16, th17}). On $[p_a,p_b]\subset(d-4,d-2)$, $G(d,p)\ge G(d,p_a)$ (monotone in $p$), $c_1(0)=\frac{p(d-2-p)}{2d}$ is strictly decreasing in $p$ since $p\ge d-4\ge\frac{d-2}{2}$ for $d\ge 6$, and $\ln\theta(d,p) = -p\ln 2 + \ln\Gamma(\frac{d-1-p}{2}) + \ln\Gamma(d-1) - \ln\Gamma(\frac{d-1}{2}) - \ln\Gamma(d-1-\frac{p}{2})$ is bounded above via convexity of $\Gamma$ ($\max_{[p_a,p_b]}\Gamma(\frac{d-1-p}{2}) = \max\{\Gamma(\frac{d-1-p_a}{2}),\Gamma(\frac{d-1-p_b}{2})\}$) and monotonicity of $\Gamma$ on $[2,\infty)$.
+  \item For $5\le d\le 7$, on any box where the fast path $2^{p_b/2}<G(d,p_a)$ does not close (so $p_b<d-2$), we test $u_0\in\{0,\frac{1}{2},\frac{2}{3},\frac{1}{3}\}$. For $u_0>0$, writing $\delta:=\frac{d-2-p}{2}\in(0,1)$, each $k\ge 1$ term magnitude
+  \[
+    |a_k(p)| \;=\; \frac{(p/2)_k\cdot \delta\cdot\prod_{j=1}^{k-1}(j-\delta)}{k!\,(d/2)_k}\,u_0^k
+  \]
+  is a product of individually monotone factors on $[p_a,p_b]$ ($(p/2)_k$ and $j-\delta$ increase in $p$, while $\delta$ decreases), yielding rigorous factorwise outward bounds $|a_k|^-\le |a_k(p)|\le |a_k|^+$ without relying on termwise unimodality. Moreover, because $p_b<d-2<d$ and $\delta_{\min}=\frac{d-2-p_b}{2}>0$, the factorwise step ratio $\frac{(p_b/2+k)(k-\delta_{\min})}{(k+1)(d/2+k)}u_0$ is strictly $<u_0$ for every $k\ge 1$, giving $\Phi^+(u_0):=1-\sum_{k=1}^{48}|a_k|^-$, $c_1^-:=\sum_{k=1}^{48}k|a_k|^-/u_0$, $c_1^+:=\sum_{k=1}^{48}k|a_k|^+/u_0 + \frac{|a_{49}|^+}{u_0}\bigl(\frac{49}{1-u_0}+\frac{u_0}{(1-u_0)^2}\bigr)$, and $A^+:=\Phi^+(u_0)+u_0 c_1^+$. We certify $c_2^+$ over $u\in[1,16]$ on a $100$-cell grid ($48$ cells on $[1,2]$, $32$ on $[2,6]$, $20$ on $[6,16]$) by setting $r_i:=\min\bigl(\theta^+,\,u_i^{-p_a/2}(1-c_1(0)^-/u_{i+1})\bigr)\ge \Phi_{d,-p}(u)$ on $[u_i,u_{i+1}]$ and maximizing the concave-in-$v$ quadratic $c_1^- v - (A^+-r_i)v^2$ over $v=1/u\in[u_{i+1}^{-1},u_i^{-1}]$, and over the tail $u\ge 16$ via $R_{16}:=16^{-p_a/2}\ge u^{-p/2}$, which yields $\sup_{u\ge 16}(c_1^- u - (A^+ - R_{16}))/u^2 \le (c_1^-)^2/(4(A^+-R_{16}))$ whenever $A^+>R_{16}$.
+  \item Finally, on each $t$-cell $[t_j,t_{j+1}]\subset[0,1]$, convexity of $\widetilde{Q}(t):=A^+ - c_1^- t + c_2^+(1+\frac{2}{d})t^2$ ensures its maximum is attained at the endpoints $\{t_j,t_{j+1}\}$, certifying $(1+t_{j+1})^{p_b/2}\max\{\widetilde{Q}(t_j),\widetilde{Q}(t_{j+1})\}<G(d,p_a)$ continuously across all of $[d-4,d-2]\times[0,1]$.
+\end{itemize}
+This completes the proof of Theorem~\ref{thm:caseA}.
+\end{proof}
+
+% =============================================================================
+\section{Four Self-Contained Analytic Lemmas for Case B (\texorpdfstring{$\max_i a_i^2 \le \tfrac{1}{2}$}{max a\_i\textasciicircum 2 <= 1/2})}
+\label{sec:lemmas}
+
+Let $\Lambda_d(u) := \E_{\xi\sim\mathrm{Unif}(S^{d-1})}[e^{i u \xi_1}] = \Gamma(\frac{d}{2})(\frac{2}{u})^\nu J_\nu(u) = \sum_{k=0}^\infty \frac{(-1)^k(u^2/4)^k}{k!(d/2)_k}$ denote the normalized spherical characteristic function ($\nu := \frac{d}{2}-1$). By the Fourier--Riesz identity \cite{ChasapisKonigTkocz2021,ChasapisSinghTkocz2024}, for $p\in(0,d-1)$ and $a\in S^{n-1}$,
+\[
+  I_{d,-p}(a) \;=\; c_{d,-p}\int_0^\infty r^{p-1}\prod_{i=1}^n \Lambda_d(a_i r)\,dr,
+  \qquad c_{d,-p} := \frac{2^{1-p}\,\Gamma(\frac{d-p}{2})}{\Gamma(\frac{p}{2})\,\Gamma(\frac{d}{2})}.
+\]
+When $\max_i a_i^2 \le \frac{1}{2}$, setting $q_i:=a_i^{-2}\ge 2$ ($\sum_{i=1}^n q_i^{-1}=1$) and applying H\"older's inequality yields Ball's reduction:
+\begin{equation}
+  I_{d,-p}(a) \;\le\; c_{d,-p}\prod_{i=1}^n \bigl(\Psi_{d,p}(1/q_i)\bigr)^{1/q_i},
+  \qquad
+  \Psi_{d,p}(1/q) \;:=\; q^{p/2}\int_0^\infty u^{p-1}\,|\Lambda_d(u)|^q\,du.
+  \label{eq:ball_holder}
+\end{equation}
+Since $c_{d,-p}\Psi_G(d,p)=G(d,p)$, where $\Psi_G(d,p):=\frac{1}{2}(2d)^{p/2}\Gamma(p/2)=\lim_{q\to\infty}\Psi_{d,p}(1/q)$, and $c_{d,-p}\Psi_{d,p}(1/2)=\ntwo(d,p)=R_d(p)G(d,p)$, to prove Theorem~\ref{thm:main} for all $a\in S^{n-1}$ with $\max_i a_i^2\le\frac{1}{2}$ it suffices to establish
+\begin{equation}
+  \Psi_{d,p}(1/q) \;\le\; \max\!\bigl(\Psi_G(d,p),\;\Psi_{\ntwo}(d,p)\bigr)
+  \qquad \forall\, q\in[2,\infty),
+  \label{eq:Psi_goal}
+\end{equation}
+where $\Psi_{\ntwo}(d,p):=\Psi_{d,p}(1/2)=R_d(p)\Psi_G(d,p)$. We establish~\eqref{eq:Psi_goal} using four completely self-contained elementary lemmas (requiring zero external Bessel-zero estimates).
+
+\begin{lemma}[Three-Line Sturm Lower Bound and Zero Spacing]
+\label{lem:sturm}
+Let $d\ge 4$ ($\nu = \frac{d}{2}-1 \ge 1$) and let $0<j_{\nu,1}<j_{\nu,2}<\cdots$ be the positive zeros of $J_\nu$ (equivalently, of $\Lambda_d$). Then:
+\begin{enumerate}[label=(\alph*),leftmargin=2.0em,itemsep=2pt]
+  \item $j_{\nu,1} \;>\; j_1^{\mathrm{lb}}(d) \;:=\; \sqrt{\nu^2 - \frac{1}{4}} + \frac{\pi}{2}$;
+  \item consecutive zeros satisfy $j_{\nu,k+1} - j_{\nu,k} > \pi$ for all $k\ge 1$ (and $w(u)=\sqrt{u}J_\nu(u)$ cannot vanish twice on any interval of length $\le \pi$).
+\end{enumerate}
+(At $d=3$, $\nu=\frac{1}{2}$, $w(u)=\sqrt{2/\pi}\sin u$ has $j_{1/2,k}=k\pi$, giving equality in both bounds.)
+\end{lemma}
+\begin{proof}
+The function $w(u):=\sqrt{u}\,J_\nu(u)$ solves the Liouville normal ODE
+\begin{equation}
+  w''(u) + P(u)\,w(u) = 0,
+  \qquad P(u) \;:=\; 1 - \frac{c}{u^2},
+  \qquad c \;:=\; \nu^2 - \frac{1}{4}.
+  \label{eq:bessel_normal}
+\end{equation}
+Since $d\ge 4$, we have $\nu\ge 1$ and $c\ge \frac{3}{4}>0$ (Lean \texttt{th33, th34}), so $P(u)<1$ strictly on $(0,\infty)$. At the first positive maximum $u_0\in(0,j_{\nu,1})$ of $w$, we have $w(u_0)>0$, $w'(u_0)=0$, and $w''(u_0)\le 0$, so~\eqref{eq:bessel_normal} forces $P(u_0)\ge 0$, i.e.\ $u_0\ge\sqrt{c}$. Comparing $w$ on $[u_0,j_{\nu,1}]$ with $y(u):=w(u_0)\cos(u-u_0)$ (which solves $y''+y=0$, $y(u_0)=w(u_0)$, $y'(u_0)=0$) via Sturm's Wronskian identity $(w'y - wy')' = (1-P)wy > 0$ gives $w(u)>y(u)$ on $(u_0,u_0+\frac{\pi}{2}]$, hence $j_{\nu,1} > u_0 + \frac{\pi}{2} \ge \sqrt{c}+\frac{\pi}{2}$. Part~(b) follows identically by comparing $w$ against $\sin(u-a)$ on any interval $[a,b]$ of length $\le\pi$.
+\end{proof}
+
+\begin{lemma}[Six-Line Liouville--Green Sonine--P\'olya Envelope and $\pi$-Free Robbins Bound]
+\label{lem:sonine}
+For every $d\ge 3$ ($\nu=\frac{d}{2}-1\ge\frac{1}{2}$, $c=\nu^2-\frac{1}{4}\ge 0$) and every $u>\sqrt{c}$,
+\begin{equation}
+  |\Lambda_d(u)| \;\le\; C_{\mathrm{SP}}(d)\,u^{-\nu}\!\left(u^2 - \nu^2 + \frac{1}{4}\right)^{-1/4},
+  \qquad C_{\mathrm{SP}}(d) \;:=\; \sqrt{\frac{2}{\pi}}\,\Gamma\!\left(\frac{d}{2}\right) 2^{\frac{d}{2}-1}.
+  \label{eq:sonine_env}
+\end{equation}
+Consequently, for any cutoff $u_*\ge j_1^{\mathrm{lb}}(d)$ ($d\ge 4$) and any $q\ge 2$, $p\in(0,d-1)$, the tail satisfies
+\begin{equation}
+  \int_{u_*}^\infty u^{p-1}\,|\Lambda_d(u)|^q\,du
+  \;\le\; \frac{A_d(u_*)^q}{\bigl(\frac{q(d-1)}{2}-p\bigr)\,u_*^{\frac{q(d-1)}{2}-p}},
+  \qquad A_d(u_*) \;:=\; C_{\mathrm{SP}}(d)\!\left(1 - \frac{\nu^2-\frac{1}{4}}{u_*^2}\right)^{-1/4}.
+  \label{eq:sonine_tail}
+\end{equation}
+Moreover, Robbins's inequality~\eqref{eq:robbins} yields exact cancellation of $\pi$ and $2^{d/2}$:
+\begin{equation}
+  C_{\mathrm{SP}}(d) \;\le\; \sqrt{\frac{2}{d}}\left(\frac{d}{e}\right)^{d/2} e^{1/(6d)}.
+  \label{eq:Csp_robbins}
+\end{equation}
+\end{lemma}
+\begin{proof}
+At $d=3$ ($\nu=\frac{1}{2}$, $c=0$), $J_{1/2}(u)=\sqrt{2/(\pi u)}\sin u$ trivially satisfies $|J_{1/2}(u)|\le\sqrt{2/\pi}\,u^{-1/2}$. Now let $d\ge 4$, so $c=\nu^2-\frac{1}{4}\ge\frac{3}{4}>0$ and $P(u)=1-c/u^2>0$ on $(\sqrt{c},\infty)$. Introduce the Liouville--Green travel-time coordinate $\xi(u):=\int_{\sqrt{c}}^u P(s)^{1/2}\,ds$ ($d\xi/du = P(u)^{1/2}>0$) and the normalized amplitude $W(\xi):=P(u)^{1/4}w(u)$. Differentiating twice via $\frac{d}{d\xi}=P^{-1/2}\frac{d}{du}$ and using $w''=-Pw$ yields exact cancellation of the $w'$ terms and the transformed ODE
+\begin{equation}
+  W_{\xi\xi} + Q(u)\,W \;=\; 0,
+  \qquad Q(u) \;:=\; 1 + \frac{5(P')^2 - 4PP''}{16 P^3}.
+  \label{eq:LG_ode}
+\end{equation}
+Substituting $P=1-cu^{-2}$, $P'=2cu^{-3}$, $P''=-6cu^{-4}$ gives $5(P')^2-4PP'' = (20c^2 + 24c(u^2-c))u^{-6} = 4c(6u^2-c)u^{-6}$ (Lean \texttt{th57}), whence
+\[
+  Q(u) \;=\; 1 + \frac{c(6u^2 - c)}{4(u^2 - c)^3} \;>\; 1 \qquad (u > \sqrt{c}).
+\]
+Setting $s:=u^2>c$, we have $\frac{d}{ds}\frac{6s-c}{(s-c)^3} = \frac{6(s-c)-3(6s-c)}{(s-c)^4} = \frac{-12s-3c}{(s-c)^4} < 0$ (Lean \texttt{th58}), so $Q_\xi = P(u)^{-1/2}Q'(u) < 0$ strictly on $(\sqrt{c},\infty)$. Define the dual Sonine--P\'olya functional $E_2(\xi):=W(\xi)^2 + W_\xi(\xi)^2/Q(u)$. Differentiating via~\eqref{eq:LG_ode} gives
+\[
+  \frac{dE_2}{d\xi}
+  \;=\; 2W_\xi\!\left(W + \frac{W_{\xi\xi}}{Q}\right) - \frac{Q_\xi}{Q^2}\,W_\xi^2
+  \;=\; -\frac{Q_\xi}{Q^2}\,W_\xi^2 \;\ge\; 0.
+\]
+Hence $E_2(\xi)$ is nondecreasing in $u\in(\sqrt{c},\infty)$. As $u\to\infty$, $P(u)=1+O(u^{-2})$, $Q(u)=1+O(u^{-4})$, $W(\xi)=w(u)+O(u^{-2})$, and $W_\xi(\xi)=P^{-1/4}w'+\frac{1}{4}P^{-5/4}P'w = w'(u)+O(u^{-2})$; by Hankel's asymptotic $w(u)=\sqrt{2/\pi}\cos(u-\frac{\nu\pi}{2}-\frac{\pi}{4})+O(u^{-1})$ \cite{Watson1944,Szego1975}, $\lim_{\xi\to\infty}E_2(\xi)=\frac{2}{\pi}$. Therefore
+\[
+  P(u)^{1/2} w(u)^2 \;=\; W(\xi)^2 \;\le\; E_2(\xi) \;\le\; \frac{2}{\pi}
+  \qquad \forall\, u > \sqrt{c},
+\]
+which rearranges immediately to $|J_\nu(u)| = u^{-1/2}|w(u)| \le \sqrt{2/\pi}\,u^{-1/2}P(u)^{-1/4} = \sqrt{2/\pi}\,(u^2-\nu^2+\frac{1}{4})^{-1/4}$, proving~\eqref{eq:sonine_env}. Integrating $u^{p-1}(A_d(u_*)u^{-(d-1)/2})^q$ on $[u_*,\infty)$ (valid since $\frac{q(d-1)}{2}-p>0$, Lean \texttt{th47}) yields~\eqref{eq:sonine_tail}. Finally, substituting~\eqref{eq:robbins} at $x=d/2$ into $C_{\mathrm{SP}}(d)$ gives
+\[
+  C_{\mathrm{SP}}(d) \;\le\; \sqrt{\frac{2}{\pi}}\cdot\sqrt{\frac{4\pi}{d}}\left(\frac{d}{2e}\right)^{d/2}e^{1/(6d)}\cdot 2^{\frac{d}{2}-1}
+  \;=\; \sqrt{\frac{2}{d}}\left(\frac{d}{e}\right)^{d/2} e^{1/(6d)}. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[One-Line Linearized-Quartic Gamma Main-Lobe Bound]
+\label{lem:gamma_main}
+For every $d\ge 4$, $p\in(0,d-1)$, and $q>0$, the main-lobe integral $I_{\mathrm{m}}(d,p,q):=q^{p/2}\int_0^{j_{\nu,1}} u^{p-1}\Lambda_d(u)^q\,du$ satisfies
+\begin{equation}
+  \frac{I_{\mathrm{m}}(d,p,q)}{\Psi_G(d,p)}
+  \;\le\; M(d,p,q) \;:=\; \exp\!\left(\frac{p}{2}\left(\frac{x}{2(1+x)} - \ln(1+x)\right)\right),
+  \label{eq:gamma_main}
+\end{equation}
+where $\mu := \frac{p}{(d+2)q}$ and $x := \frac{\sqrt{1+4\mu}-1}{2}$. Furthermore, $M(d,p,q)$ is strictly decreasing in $p$, strictly increasing in $q$, and for every $q\ge q_{\mathrm{hi}}>0$:
+\begin{equation}
+  1 - M(d,p,q) \;\ge\; \frac{c_{d,p,q_{\mathrm{hi}}}}{q},
+  \qquad c_{d,p,q_{\mathrm{hi}}} \;:=\; \frac{\tilde{c}}{1 + \tilde{c}/q_{\mathrm{hi}}},
+  \qquad \tilde{c} \;:=\; \frac{p^2}{4(d+2)(1+q_{\mathrm{hi}}^{-1})^2}.
+  \label{eq:gamma_saving}
+\end{equation}
+\end{lemma}
+\begin{proof}
+By the Hadamard product $\Lambda_d(u)=\prod_{k=1}^\infty (1-u^2/j_{\nu,k}^2)$ and $\ln(1-s)\le -s-\frac{1}{2}s^2$ on $[0,1)$, Rayleigh's exact sums $\sum_{k\ge 1}j_{\nu,k}^{-2}=\frac{1}{2d}$ and $\sum_{k\ge 1}j_{\nu,k}^{-4}=\frac{1}{2d^2(d+2)}$ \cite{Watson1944} imply
+\[
+  0 \;\le\; \Lambda_d(u) \;\le\; \exp\!\left(-\frac{u^2}{2d} - \frac{u^4}{4d^2(d+2)}\right)
+  \qquad \forall\, u\in[0,j_{\nu,1}].
+\]
+Substituting $T = \frac{q u^2}{2d}$ converts $I_{\mathrm{m}}(d,p,q)/\Psi_G(d,p)$ into a $\mathrm{Gamma}(\frac{p}{2},1)$ expectation bounded by dropping the cutoff $T\le q j_{\nu,1}^2/(2d)$:
+\[
+  \frac{I_{\mathrm{m}}(d,p,q)}{\Psi_G(d,p)} \;\le\; \E_{T\sim\Gamma(p/2,1)}\!\left[\exp\!\left(-\frac{T^2}{(d+2)q}\right)\right].
+\]
+For any $t_0>0$, the one-line inequality $T^2 \ge 2t_0 T - t_0^2$ (Lean \texttt{th36}) gives
+\begin{align*}
+  \E_{T\sim\Gamma(p/2,1)}\!\left[e^{-T^2/((d+2)q)}\right]
+  &\le e^{t_0^2/((d+2)q)}\,\E\!\left[e^{-(2t_0/((d+2)q))T}\right] \\
+  &= \exp\!\left(\frac{t_0^2}{(d+2)q} - \frac{p}{2}\ln\!\left(1 + \frac{2t_0}{(d+2)q}\right)\right).
+\end{align*}
+Setting $x := \frac{2t_0}{(d+2)q}$ and optimizing $x(1+x)=\mu=\frac{p}{(d+2)q}$ yields $x=\frac{\sqrt{1+4\mu}-1}{2}$ and~\eqref{eq:gamma_main}. Since $f(x):=\frac{x}{2(1+x)}-\ln(1+x)$ satisfies $f'(x)=-\frac{1+2x}{2(1+x)^2}<0$ (Lean \texttt{th37}), $M$ decreases strictly in $p$ and increases strictly in $q$. Finally, since $\ln(1+x)\ge\frac{x}{1+x}$ for $x\ge 0$, we have $f(x)\le -\frac{x}{2(1+x)}=-\frac{\mu}{2(1+x)^2}$; for $q\ge q_{\mathrm{hi}}$ and $p<d-1$, $\mu\le q_{\mathrm{hi}}^{-1}$ gives $1+x\le 1+q_{\mathrm{hi}}^{-1}$, so $z:=\frac{p}{2}|f(x)|\ge \tilde{c}/q$, and $1-e^{-z}\ge \frac{z}{1+z}\ge \frac{c_{d,p,q_{\mathrm{hi}}}}{q}$.
+\end{proof}
+
+\begin{lemma}[{Unconditional Log-Linearized Convexity on $[2,q_*]$}]
+\label{lem:uncond_convex}
+Fix $d\ge 3$, $p\in(0,d-1)$, and $q_*\in(2,3]$. Let $\alpha(u)\ge 0$ be any function on $[0,j_{\nu,1}]$ satisfying $\Lambda_d(u)\le e^{-\alpha(u)}$ on $[0,j_{\nu,1}]$ (for instance $\alpha(u)\equiv 0$, $\alpha(u)=\frac{u^2}{2d}$, or the one-zero Rayleigh exponent $\alpha_1(u) = -\ln(1-u^2/(j_1^+)^2) + c_2 u^2 + c_4 u^4$). Write $T_q := \int_{j_{\nu,1}}^\infty u^{p-1}|\Lambda_d(u)|^q\,du$. Then for every $q\in[2,q_*]$,
+\begin{equation}
+  \Psi_{d,p}(1/q) \;\le\; \widehat{F}(q)
+  \;:=\; 2^{p/2} \exp\!\left(\frac{p}{4}(q-2)\right)\!\left[\int_0^{j_{\nu,1}} u^{p-1}\bigl[\Lambda_d(u)\bigr]^2\,\exp\!\bigl(-(q-2)\alpha(u)\bigr)\,du + T_2^{3-q}\,T_3^{q-2}\right].
+  \label{eq:Fhat_def}
+\end{equation}
+Moreover, $q\mapsto \widehat{F}(q)$ is \emph{unconditionally convex} on $[2,q_*]$ (requiring no auxiliary threshold condition on $T_2/T_3$) with exact left endpoint $\widehat{F}(2) = \Psi_{\ntwo}(d,p)$. Consequently,
+\[
+  \widehat{F}(q_*) \;\le\; \max\!\bigl(\Psi_G(d,p),\,\Psi_{\ntwo}(d,p)\bigr)
+  \;\Longrightarrow\;
+  \Psi_{d,p}(1/q) \;\le\; \max\!\bigl(\Psi_G(d,p),\,\Psi_{\ntwo}(d,p)\bigr)
+  \quad \forall\, q\in[2,q_*].
+\]
+\end{lemma}
+\begin{proof}
+For every $q\in[2,3]$, concavity of $\ln$ gives $\ln(q/2)\le \frac{q-2}{2}$, hence $q^{p/2}\le 2^{p/2}e^{\frac{p}{4}(q-2)}$. On $[0,j_{\nu,1}]$, $\Lambda_d(u)^q = \Lambda_d(u)^2\Lambda_d(u)^{q-2} \le \Lambda_d(u)^2 e^{-(q-2)\alpha(u)}$; on $[j_{\nu,1},\infty)$, H\"older's inequality between exponents $2$ and $3$ gives $T_q \le T_2^{3-q}T_3^{q-2}$. This proves~\eqref{eq:Fhat_def}. Rewriting
+\[
+  \widehat{F}(q) \;=\; 2^{p/2}\int_0^{j_{\nu,1}} u^{p-1}\Lambda_d(u)^2\,e^{(q-2)(\frac{p}{4}-\alpha(u))}\,du
+                     \;+\; 2^{p/2} T_2\,e^{(q-2)(\frac{p}{4}-\ln(T_2/T_3))},
+\]
+every term is a nonnegative-weighted pure exponential $e^{\beta(q-2)}$ (convex for \emph{every} $\beta\in\R$, whether positive or negative!). Hence $\widehat{F}$ is convex on $[2,q_*]$, and $\widehat{F}(2)=2^{p/2}(\int_0^{j_{\nu,1}}u^{p-1}\Lambda_d^2\,du + T_2) = \Psi_{\ntwo}(d,p)\le\max(\Psi_G,\Psi_{\ntwo})$, so the maximum of $\widehat{F}$ on $[2,q_*]$ is bounded by $\max(\widehat{F}(2),\widehat{F}(q_*))$.
+\end{proof}
+
+% =============================================================================
+\section{Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:polyball}}
+\label{sec:proof_main}
+
+By Theorem~\ref{thm:caseA} and Baernstein--Culverhouse \cite{BaernsteinCulverhouse2002}, it remains to establish~\eqref{eq:Psi_goal} for all $d\ge 5$, all $p\in(d-4,d-1)$, and all $q\in[2,\infty)$. We partition $d\ge 5$ into three regimes (Lean \texttt{th56}): $d\ge 38$ (pure zero-integral analytic), $21\le d\le 37$ (zero-integral exact-$\Q$), and $5\le d\le 20$ (continuous exact-$\Q$ interval-box certificates).
+
+\subsection{Pure zero-integral analytic proof for all \texorpdfstring{$d\ge 38$}{d >= 38}}
+\label{sec:d_ge_38}
+
+Fix any integer $d\ge 38$, so $\nu=\frac{d}{2}-1\ge 18$, and set $s:=\sqrt{\nu^2-\frac{1}{4}}$, $j_1^{\mathrm{lb}}:=s+\frac{\pi}{2}$ (Lemma~\ref{lem:sturm}),
+\[
+  A_d^{\mathrm{ub}} \;:=\; \sqrt{\frac{2}{d}}\left(\frac{d}{e}\right)^{d/2}e^{1/(6d)}\!\left(1 - \frac{s^2}{(j_1^{\mathrm{lb}})^2}\right)^{-1/4},
+  \qquad \rho_d^{\mathrm{ub}} \;:=\; \frac{A_d^{\mathrm{ub}}}{(j_1^{\mathrm{lb}})^{(d-1)/2}}
+\]
+(Lemma~\ref{lem:sonine}). Let $T_{\mathrm{SP}}(d,p,q)$ denote the right-hand side of~\eqref{eq:sonine_tail} with $u_*=j_1^{\mathrm{lb}}$ and $A_d^{\mathrm{ub}}$. Every monotonicity claim below is proved explicitly from elementary inequalities without numerical sampling.
+
+\paragraph{Step 0: Explicit elementary all-$d\ge 38$ envelopes for $j_1^{\mathrm{lb}}$, $A_d^{\mathrm{ub}}$, and $\rho_d^{\mathrm{ub}}$.}
+For every $\nu\ge 1$, $(\nu-\frac{1}{6\nu})^2 = \nu^2-\frac{1}{3}+\frac{1}{36\nu^2} < \nu^2-\frac{1}{4}$, so $\nu-\frac{1}{6\nu}<s<\nu$. Since $\frac{1}{6\nu}\le\frac{1}{108}$ for $d\ge 38$ and $\frac{\pi}{2}-1\in(0.57079,0.57080)$, we obtain for \emph{every} $d\ge 38$:
+\begin{equation}
+  \frac{d}{2}\!\left(1 + \frac{1.12}{d}\right)
+  \;=\; \frac{d}{2} + 0.56 \;<\; j_1^{\mathrm{lb}} \;<\; \frac{d}{2} + 0.571
+  \;=\; \frac{d}{2}\!\left(1 + \frac{1.142}{d}\right).
+  \label{eq:j1lb_bracket}
+\end{equation}
+Consequently, $\pi s + \frac{\pi^2}{4} > \frac{\pi d}{2} - (\pi - \frac{\pi^2}{4} + \frac{\pi}{108}) > \frac{\pi d}{2}(1 - \frac{1.42}{\pi d})$, so
+\begin{equation}
+  \left(1 - \frac{s^2}{(j_1^{\mathrm{lb}})^2}\right)^{-1}
+  \;=\; \frac{(j_1^{\mathrm{lb}})^2}{\pi s + \pi^2/4}
+  \;<\; \frac{d}{2\pi}\,g_P(d),
+  \qquad g_P(d) \;:=\; \frac{(1+1.142/d)^2}{1-1.42/(\pi d)}.
+  \label{eq:gP_def}
+\end{equation}
+Visibly $g_P(d)$ is strictly decreasing in $d$, with $g_P(d)\le g_P(38) < 1.074$ for all $d\ge 38$ (\texttt{C05}). Taking logarithms of $\rho_d^{\mathrm{ub}}$ using~\eqref{eq:j1lb_bracket}--\eqref{eq:gP_def} cancels $\frac{d}{2}\ln d$, $\frac{1}{2}\ln d$, and $\frac{1}{2}\ln 2$ identically:
+\[
+  \ln\rho_d^{\mathrm{ub}}
+  \;<\; \frac{d}{2}\ln\!\left(\frac{2}{e}\right) + \frac{1}{4}\ln d
+        - \frac{1}{4}\ln(2\pi) + \frac{1}{4}\ln(1.074)
+        - \frac{d-1}{2}\ln\!\left(1+\frac{1.12}{d}\right) + \frac{1}{6d}.
+\]
+By $\ln(1+x)\ge x-\frac{x^2}{2}$ ($x>0$), $\frac{d-1}{2}\ln(1+\frac{1.12}{d}) > 0.56 - \frac{0.8736}{d} \ge 0.56 - \frac{0.8736}{38} > 0.535$ for all $d\ge 38$, so the constant remainder is strictly below $s_{\mathrm{const}}:=-\frac{1}{4}\ln(2\pi)+\frac{1}{4}\ln(1.074)-0.535+\frac{1}{228}<-0.97$ (\texttt{C05}), giving
+\begin{equation}
+  \ln\rho_d^{\mathrm{ub}} \;<\; \frac{d}{2}\ln\!\left(\frac{2}{e}\right) + \frac{1}{4}\ln d - 0.97
+  \quad\Longrightarrow\quad
+  \frac{1}{d}\ln\rho_d^{\mathrm{ub}} \;<\; \frac{1}{2}\ln\!\left(\frac{2}{e}\right) + \frac{1}{4e^{4.88}} \;<\; -0.151
+  \label{eq:rho_unif}
+\end{equation}
+for \emph{every} $d\ge 38$ (using $\max_{x>0}(\frac{1}{4}\ln x - 0.97)/x = \frac{1}{4}e^{-4.88}$).
+
+\paragraph{Step 1: Uniform exponential rate of $t_{3,G}(d,p)$ for all $d\ge 38$.}
+Consider $t_{3,G}(d,p):=2^{p/2}T_{\mathrm{SP}}(d,p,3)/\Psi_G(d,p)$ on the upper strip $p\in[d-2,d-1]$. Its $p$-dependent factor is
+\[
+  \left(\frac{(j_1^{\mathrm{lb}})^2}{d}\right)^{p/2} \Gamma\!\left(\frac{p}{2}\right)^{-1} \left(\frac{3(d-1)}{2}-p\right)^{-1}.
+\]
+Because $j_1^{\mathrm{lb}}<\frac{d}{2}+1$ implies $(j_1^{\mathrm{lb}})^2/d < \frac{d-3}{2}$ for all $d\ge 34$ (Lean \texttt{th52}) while $\psi(p/2)>\ln(\frac{p}{2}-\frac{1}{2})\ge\ln\frac{d-3}{2}$, the factor $((j_1^{\mathrm{lb}})^2/d)^{p/2}/\Gamma(p/2)$ is \emph{strictly decreasing} in $p$ on $[d-2,d-1]$. Bounding $\frac{3(d-1)}{2}-p\ge\frac{d-1}{2}$ and $\Gamma(\frac{d-2}{2}) = \frac{2}{d-2}\Gamma(\frac{d}{2}) > \frac{2}{d}\sqrt{\frac{4\pi}{d}}(\frac{d}{2e})^{d/2}$ via Robbins~\eqref{eq:robbins}, all $d\ln d$ terms cancel identically ($\frac{3}{2}-\frac{1}{2}-\frac{1}{2}-\frac{1}{2}=0$, Lean \texttt{th39}). Using~\eqref{eq:j1lb_bracket}--\eqref{eq:gP_def} and $\frac{d+1}{2}\ln(1+\frac{1.12}{d}) > 0.56 + \frac{0.2464}{d} - \frac{0.3136}{d^2} > 0.55$ for all $d\ge 38$, we obtain for every $d\ge 38$ and every $p\in[d-2,d-1]$:
+\[
+  \ln t_{3,G}(d,p) \;\le\; d\ln\!\left(\frac{2}{e}\right) + \frac{1}{4}\ln d + r_{\mathrm{ub}}(d),
+\]
+where the explicit closed-form remainder
+\[
+  r_{\mathrm{ub}}(d) \;:=\; 3\ln 2 - \frac{3}{4}\ln(2\pi) - \frac{1}{2}\ln(4\pi) + \frac{3}{4}\ln(1.074) - 0.55 + \frac{1}{2d} - \ln\!\left(1-\frac{1}{d}\right)
+\]
+is manifestly \emph{strictly decreasing} in $d$ (each $d$-dependent term decreases strictly). Evaluating at $d=38$ (\texttt{C05}) gives $r_{\mathrm{ub}}(d)\le r_{\mathrm{ub}}(38) < -1.02$, and $\max_{x>0}(\frac{1}{4}\ln x - 1.02)/x = \frac{1}{4}e^{-5.08} < 0.00156$ yields the uniform bound
+\begin{equation}
+  \frac{1}{d}\ln t_{3,G}(d,p)
+  \;\le\; \ln\!\left(\frac{2}{e}\right) + \frac{1}{4e^{5.08}}
+  \;<\; -0.3052
+  \qquad \forall\, d\ge 38,\; p\in[d-2,d-1].
+  \label{eq:rate_unif}
+\end{equation}
+
+\paragraph{Step 2: Upper strip $p\in[d-2,d-1)$, near-$2$ regime $q\in[2,\frac{5}{2}]$.}
+Split $[2,\frac{5}{2}]$ at $q_1:=2+\theta_1$ and $q_2:=2+\theta_2$, where $\theta_1:=\frac{2}{d}$ and $\theta_2:=\frac{9}{2d}$ ($q_1<q_2<\frac{5}{2}$ for all $d\ge 10$, Lean \texttt{th50}). Set $\mathrm{tgt}:=\max(\Psi_G,\Psi_{\ntwo})\ge\Psi_G$. Since $2^{p/2}T_2\le\Psi_{\ntwo}\le\mathrm{tgt}$ and $p\theta_i < d\theta_i$ ($i\in\{1,2\}$), applying Lemma~\ref{lem:uncond_convex} (with $\alpha\equiv 0$) at the right endpoint $q_1$, and direct monotonicity of $M(d,p,q)$ and $q\mapsto e^{\frac{p}{4}(q-2)}t_{3,G}^{q-2}$ on $[q_1,q_2]$ and $[q_2,\frac{5}{2}]$, yields:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item On $[2,q_1]$: at the right endpoint $q_1$, $\widehat{F}(q_1)/\mathrm{tgt} \le B_1(d) := e^{1/2}M(d,d-2,2) + e^{\frac{1}{2} + 2(-0.3052)} < 1$; since $\widehat{F}(2)/\mathrm{tgt} = \Psi_{\ntwo}/\mathrm{tgt} \le 1$, convexity of $\widehat{F}$ (Lemma~\ref{lem:uncond_convex}) implies $\Psi_{d,p}(1/q)/\mathrm{tgt} \le \max(\widehat{F}(2),\widehat{F}(q_1))/\mathrm{tgt} \le 1$ for every $q\in[2,q_1]$.
+  \item On $[q_1,q_2]$: $\Psi_{d,p}(1/q)/\mathrm{tgt} \le B_{2a}(d) := M(d,d-2,q_2) + e^{\frac{1}{2} + 2(-0.3052)}$.
+  \item On $[q_2,\frac{5}{2}]$: $\Psi_{d,p}(1/q)/\mathrm{tgt} \le B_{2b}(d) := M(d,d-2,\frac{5}{2}) + e^{\frac{9}{8} + \frac{9}{2}(-0.3052)}$.
+\end{itemize}
+Because $\frac{d-2}{d+2}$ is strictly increasing in $d$ (Lean \texttt{th38}) and $q_2=2+\frac{9}{2d}$ is strictly \emph{decreasing} in $d$, each parameter $\mu(d,d-2,2)$, $\mu(d,d-2,q_2)=\frac{d-2}{(d+2)(2+9/(2d))}$, and $\mu(d,d-2,\frac{5}{2})$ is strictly \emph{increasing} in $d$; since $\frac{d-2}{2}$ also increases in $d$ and $f(x)<0$ decreases in $x$, all three functions $B_1(d), B_{2a}(d), B_{2b}(d)$ are strictly \emph{decreasing} in $d$ for all $d\ge 38$, while the constants $e^{\frac{1}{2}-0.6104}=e^{-0.1104}$ and $e^{\frac{9}{8}-1.3734}=e^{-0.2484}$ are independent of $d$ (Lean \texttt{th41--th43}). Evaluating at $d=38$ in exact $\Q$ (\texttt{C05}) gives
+\[
+  B_1(d) < 0.983, \qquad B_{2a}(d) < 0.955, \qquad B_{2b}(d) < 0.865
+\]
+simultaneously for \emph{every} integer $d\ge 38$ (Figure~\ref{fig:bh_sonine}(b)).
+
+\paragraph{Step 3: Universal decreasing tail envelope for $q\in[\frac{5}{2},\infty)$ and the lower strip $p\in[d-4,d-2]$.}
+For any $d\ge 38$, $p\in[d-4,d-1)$, and $q\ge 2$, write $y:=\frac{p}{2}=\frac{d}{2}-\delta$ with $\delta\in(\frac{1}{2},2]$ and $X:=\frac{q(j_1^{\mathrm{lb}})^2}{2d}<\frac{qd}{8}(1+\frac{1.142}{d})^2$. By Robbins~\eqref{eq:robbins}, $\Gamma(y)\ge\sqrt{\frac{2\pi}{y}}(\frac{y}{e})^y$, so
+\begin{align*}
+  \frac{2 X^y}{\Gamma(y)}
+  \;\le\; 2\sqrt{\frac{y}{2\pi}}\left(\frac{eX}{y}\right)^y
+  \;<\; \sqrt{\frac{d}{\pi}}\exp\!\Biggl(&\left(\frac{d}{2}-\delta\right)\ln\!\left(\frac{eq}{4}\right) + (d-2\delta)\ln\!\left(1+\frac{1.142}{d}\right) \\
+  &- \left(\frac{d}{2}-\delta\right)\ln\!\left(1-\frac{2\delta}{d}\right)\Biggr).
+\end{align*}
+Since $q\ge 2\implies\frac{eq}{4}\ge\frac{e}{2}>1$ (so $-\delta\ln\frac{eq}{4}<0$), $(d-2\delta)\ln(1+\frac{1.142}{d})<1.142$, and $-(\frac{d}{2}-\delta)\ln(1-\frac{2\delta}{d}) = (\frac{d}{2}-\delta)\ln(1+\frac{2\delta}{d-2\delta}) \le (\frac{d}{2}-\delta)\frac{2\delta}{d-2\delta} = \delta \le 2$ for every $d>4$, we obtain $\frac{2X^y}{\Gamma(y)} < \sqrt{\frac{d}{\pi}}\,e^{3.142}\left(\frac{eq}{4}\right)^{d/2}$. Combining this with~\eqref{eq:rho_unif} yields the single closed-form universal tail envelope
+\begin{equation}
+  \frac{q^{p/2}T_{\mathrm{SP}}(d,p,q)}{\Psi_G(d,p)}
+  \;\le\; T_{\mathrm{env}}(d,q;\alpha_{\min})
+  \;:=\; \frac{1}{\alpha_{\min}(d)}\sqrt{\frac{d}{\pi}}\,e^{3.142}\exp\!\left(q\!\left(\frac{1}{4}\ln d - 0.97\right) + \frac{d}{2}\phi(q)\right),
+  \label{eq:Tenv_def}
+\end{equation}
+where $\alpha_{\min}(d)\le \frac{q(d-1)}{2}-p$ and $\phi(q):=\ln(\frac{eq}{4})+q\ln(\frac{2}{e})$. Notice $\phi'(q)=\frac{1}{q}-\ln(e/2)$ vanishes uniquely at $q_{\max}=1/\ln(e/2)$, giving $\phi(q)\le\phi(q_{\max})=-\ln(4\ln(e/2))<-0.204$ for all $q>0$ (\texttt{C05}). Hence for every $d\ge 38$ and every $q\in[2,6]$ (with any nondecreasing $\alpha_{\min}(d)$),
+\[
+  \frac{\partial}{\partial d}\ln T_{\mathrm{env}}(d,q;\alpha_{\min})
+  \;\le\; \frac{\frac{1}{2} + \frac{q}{4}}{d} + \frac{1}{2}\phi(q)
+  \;\le\; \frac{2}{38} - 0.102 \;<\; -0.049 \;<\; 0
+\]
+(Lean \texttt{th60})! Thus $T_{\mathrm{env}}(d,q;\alpha_{\min})$ is \emph{strictly decreasing in $d$} for all $d\ge 38$ and all $q\in[2,6]$ (and $M(d,d-4,q)$ is also strictly decreasing in $d$ for every fixed $q$ since $\mu(d,d-4,q)=\frac{d-4}{(d+2)q}$ increases in $d$). Evaluating at $d=38$ closes all three remaining regions uniformly for \emph{every} $d\ge 38$ (\texttt{C05}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Mid-range $q\in[\frac{5}{2},6]$, all $p\in[d-4,d-1)$:} Here $\alpha_{\min}(d)=\frac{d-1}{4}$. At $d=38$, the exponent of $T_{\mathrm{env}}(38,q)$ is $19\ln(\frac{eq}{4}) - B_{38}q$ with $B_{38}:=19\ln(e/2)+0.97-\frac{1}{4}\ln 38>0$, whose global maximum over $q>0$ is explicitly $19\ln\frac{19}{4B_{38}}$, giving $M(d,d-4,6) + T_{\mathrm{env}}(d,q;\frac{d-1}{4}) \le M(38,34,6) + \max_{q>0} T_{\mathrm{env}}(38,q;\frac{37}{4}) < 0.55 < 1$.
+  \item \textbf{Lower strip $q\in[2,\frac{5}{2}]$, $p\in[d-4,d-2]$:} Here $\alpha_{\min}(d)=1$. Since $19/B_{38} > 3.2 > \frac{5}{2}$, $q\mapsto T_{\mathrm{env}}(38,q;1)$ is strictly increasing on $[2,\frac{5}{2}]$, yielding $M(d,d-4,\frac{5}{2}) + T_{\mathrm{env}}(d,q;1) \le M(38,34,\frac{5}{2}) + T_{\mathrm{env}}(38,\frac{5}{2};1) < 0.90 < 1$.
+  \item \textbf{Asymptotic tail $q\in[6,\infty)$, all $p\in[d-4,d-1)$:} By~\eqref{eq:rho_unif}, $\frac{p/2+1}{6|\ln\rho_d^{\mathrm{ub}}|} < \frac{(d+1)/2}{6(0.151)d} < 0.6 < 1$ for all $d\ge 38$, so $q\mapsto q\cdot q^{p/2}T_{\mathrm{SP}}(d,p,q)/\Psi_G(d,p)$ is strictly decreasing on $[6,\infty)$. At $q=6$ ($\alpha_{\min}(d)=2(d-1)$), $6\cdot 6^{p/2}T_{\mathrm{SP}}(d,p,6)/\Psi_G(d,p) \le 6\,T_{\mathrm{env}}(38,6;74) < 0.002$, whereas Lemma~\ref{lem:gamma_main}~\eqref{eq:gamma_saving} gives $q(1-M(d,p,q))\ge c_{d,d-4,6}\ge c_{38,34,6} > 2.816$ (strictly increasing in $d$, Lean \texttt{th45}). Hence $M(d,p,q)+q^{p/2}T_{\mathrm{SP}}(d,p,q)/\Psi_G(d,p)<1$ for all $q\ge 6$.
+\end{enumerate}
+This completes the 100\% explicit, zero-integral analytic proof for \emph{all} $d\ge 38$.
+
+\subsection{Quadrature-free exact-\texorpdfstring{$\Q$}{Q} closure for \texorpdfstring{$21\le d\le 37$}{21 <= d <= 37}}
+\label{sec:d_21_37}
+
+For each integer $21\le d\le 37$, check \texttt{C06} isolates the first positive zero $j_{\nu,1}\in[j_1^-,j_1^+]$ of $\Lambda_d$ (width $\le 2^{-12}$) rigorously in exact $\Q$: starting from a rational point $u_0 \le j_1^{\mathrm{lb}}(d)$ (Lemma~\ref{lem:sturm}(a)), it steps forward with step size $\Delta u \le \frac{1}{2} < \pi$, certifying $\Lambda_d(u)>0$ via the alternating Taylor series at every mesh point until the first sign change and then bisecting $11$ times. Because $w(u)=\sqrt{u}J_\nu(u)$ cannot vanish twice on any interval of length $\le \pi$ (Lemma~\ref{lem:sturm}(b)), this $\le\frac{1}{2}$-step positivity mesh guarantees that no pair of earlier zeros is skipped even for $d\ge 35$ where $j_1^- - j_1^{\mathrm{lb}}(d) > \pi$.
+
+Substituting $u_*=j_1^-$ and exact-$\Q$ enclosures of $\ln C_{\mathrm{SP}}(d)$ and $A_d(j_1^-)$ into Lemma~\ref{lem:sonine}, check \texttt{C07} closes all four regions of $[d-4,d-1)\times[2,\infty)$ with \emph{zero numerical quadrature} (without invoking the $d\ge 34$ monotonicity criterion of Section~\ref{sec:d_ge_38}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Upper strip $p\in[d-2,d-1)$, near-$2$ regime $q\in[2,\frac{5}{2}]$:} Partitioning $[d-2,d-1]$ into $32$ uniform subintervals $[p_a,p_b]$ of width $\frac{1}{32}$ and bounding $\ln t_{3,G}(d,p)$ outwardly on each subinterval using exact-$\Q$ $\ln\Gamma(p_a/2)$ and $(j_1^-)^2/d > 1$ (valid for all $d\ge 5$) yields a uniform upper bound $t_{3,G}^+(d) \ge \sup_{p\in[d-2,d-1]} t_{3,G}(d,p)$. Using the sharper valid factor $p\theta_i < (d-1)\theta_i$ with $q_1 = 2+\kappa_d/d$ ($\kappa_d\in\{1,\frac{3}{2},2,\frac{5}{2},3,\frac{7}{2}\}$) and $q_2=\min(\frac{5}{2},2+\frac{11\kappa_d}{5d})$, we certify $\widehat{F}(q_1)/\mathrm{tgt}\le B_1(d)<1$ (giving $\Psi_{d,p}(1/q)/\mathrm{tgt}\le 1$ on $[2,q_1]$ by Lemma~\ref{lem:uncond_convex}), $B_{2a}(d)<1$ on $[q_1,q_2]$, and $B_{2b}(d)<1$ on $[q_2,\frac{5}{2}]$.
+  \item \textbf{Mid-range $q\in[\frac{5}{2},6]$, all $p\in[d-4,d-1)$:} Partitioning $[d-4,d-1]$ into $12$ width-$\frac{1}{4}$ $p$-subintervals across the three $q$-strips $[\frac{5}{2},3],[3,4],[4,6]$, every box satisfies $M(d,d-4,q_b) + T_{\mathrm{SP}}^+(p_a,p_b,q_a,q_b) < 1$.
+  \item \textbf{Lower strip $q\in[2,\frac{5}{2}]$, $p\in[d-4,d-2]$:} Across $8$ width-$\frac{1}{4}$ $p$-subintervals, every box satisfies $M(d,d-4,\frac{5}{2}) + T_{\mathrm{SP}}^+(p_a,p_b,2,\frac{5}{2}) < 1$.
+  \item \textbf{Asymptotic tail $q\in[6,\infty)$, all $p\in[d-4,d-1)$:} Verifying $\frac{(d-1)/2+1}{6|\ln\rho_d^+|} < 1$ and $6\,T_{\mathrm{SP}}^+(p_a,p_b,6,6) < c_{d,d-4,6}$ across $6$ width-$\frac{1}{2}$ $p$-subintervals closes all $q\ge 6$ via Lemma~\ref{lem:gamma_main}~\eqref{eq:gamma_saving}.
+\end{enumerate}
+Every dimension $21\le d\le 37$ passes across all four regions with worst ratio $\le 0.9912 < 1$ (attained at $d=27$); complete per-dimension zero brackets, $\kappa_d$, and all four regional ceilings are tabulated in Table~\ref{tab:c07_full} (Appendix~\ref{app:kernel}).
+
+\subsection{Continuous exact-\texorpdfstring{$\Q$}{Q} interval-box certification for \texorpdfstring{$5\le d\le 20$}{5 <= d <= 20}}
+\label{sec:d_5_20}
+
+For the remaining $16$ low dimensions $5\le d\le 20$, two sharper ingredients close the entire continuum $[d-4,d-1)\times[2,\infty)$ rigorously in exact $\Q$ (enforcing a mandatory headroom ceiling $\le 0.996$ at $d=5$ and $\le 0.995$ for $6\le d\le 20$):
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{Exact Bessel-derivative lobe maxima and 3-lobe Liouville--Green tail:} Term-by-term differentiation of $\Lambda_d(u)$ yields the exact identity $\Lambda_d'(u) = -\frac{u}{d}\,\Lambda_{d+2}(u)$. Using the same $\le\frac{1}{2}$-step ($<\pi$) sign-consistent mesh of Section~\ref{sec:d_21_37} between consecutive zeros (Lemma~\ref{lem:sturm}(b)), check \texttt{C06} isolates the first three positive zeros $j_1(d),j_2(d),j_3(d)$ ($5\le d\le 20$) and $j_1(d),j_2(d)$ ($d\in\{21,22\}$) and verifies the interlacing $j_1(d)<j_1(d+2)<j_2(d)<j_2(d+2)<j_3(d)$ in exact $\Q$ (tabulated in Table~\ref{tab:bessel} and Appendix~\ref{app:kernel}; moreover, $j_3(d+2)>j_2(d+2)+\pi>j_3(d)$ by Lemma~\ref{lem:sturm}(b) and Table~\ref{tab:bessel}, so no third zero of $\Lambda_{d+2}$ enters $(j_2(d),j_3(d))$). Hence $\Lambda_d$ attains its unique extremum on $[j_1(d),j_2(d)]$ at $u=j_1(d+2)$ and on $[j_2(d),j_3(d)]$ at $u=j_2(d+2)$, so
+  \[
+    M_2(d) \;:=\; \max_{u\in[j_1,j_2]}|\Lambda_d(u)| \;=\; |\Lambda_d(j_1(d+2))|,
+    \qquad
+    M_3(d) \;:=\; \max_{u\in[j_2,j_3]}|\Lambda_d(u)| \;=\; |\Lambda_d(j_2(d+2))|
+  \]
+  are enclosed rigorously in a single evaluation (with Lipschitz padding $\frac{b}{d}\cdot\frac{b-a}{2}$ over the bracket $[a,b]$ of width $\le 2^{-11}$). Splitting the tail at $j_3$ gives the normalized tail bound on $[p_a,p_b]\times[q_a,q_b]$:
+  \begin{align*}
+    \frac{q^{p/2}T_q}{\Psi_G(d,p)}
+    &\;\le\; T_{j_3}^+(p_a,p_b,q_a,q_b) \\
+    &\;:=\; \frac{q_b^{p_b/2}}{\Psi_G^-(p_a,p_b)}\!\left(M_2^+{}^{q_a}\frac{(j_2^+)^{p_b}-(j_1^-)^{p_b}}{p_b}
+            + M_3^+{}^{q_a}\frac{(j_3^+)^{p_b}-(j_2^-)^{p_b}}{p_b}\right)
+           + T_{\mathrm{SP},3}^+,
+  \end{align*}
+  where $T_{\mathrm{SP},3}^+$ encloses $q^{p/2}T_{\mathrm{SP}}(d,p,q;j_3^-)/\Psi_G(d,p)$ via Lemma~\ref{lem:sonine} at $u_*=j_3^-$ and $\Psi_G^-(p_a,p_b):=\frac{1}{2}(2d)^{p_a/2}\min_{x\in[p_a/2,p_b/2]}\Gamma(x)$ (enclosed rigorously via log-convexity of $\Gamma$ and its unique minimum $x_{\min}\in[1.461,1.462]$, audited in \texttt{C01}).
+
+  \item \textbf{One-zero Rayleigh main-lobe envelope, unconditional convexity, and analytic $q\ge 8$ closure:} Factoring out the first zero from $\Lambda_d(u)=\prod_{k\ge 1}(1-u^2/j_{\nu,k}^2)$ gives, for all $u\in[0,j_{\nu,1}]$,
+  \[
+    0 \;\le\; \Lambda_d(u) \;\le\; E_d(u) \;:=\; \left(1 - \frac{u^2}{(j_1^+)^2}\right)\exp(-c_2 u^2 - c_4 u^4),
+  \]
+  where $c_2:=\frac{1}{2d}-(j_1^-)^{-2}>0$ and $c_4:=\frac{1}{4d^2(d+2)}-\frac{1}{2}(j_1^-)^{-4}>0$ (Lean \texttt{th54}). We partition $[0,j_1^+]$ into $N_u$ cells ($48\le N_u\le 136$), splitting \emph{exactly at $u=1$} so that $u^{p-1}$ is monotone in $p$ on every cell ($u^{p-1}\le u^{p_a-1}$ on $[0,1]$ and $u^{p-1}\le u^{p_b-1}$ on $[1,j_1^+]$) and integrates analytically as $(u_{k+1}^p-u_k^p)/p$ without endpoint singularity. Note the conservative endpoint overlap around $j_{\nu,1}\in[j_1^-,j_1^+]$: on $(j_{\nu,1},j_1^+]$, both $E_d(u)\ge 0$ and $\max(0,\Lambda_d^+(u))\ge 0$ contribute nonnegatively to the main-lobe upper bounds, while the tail bound $T_{j_3}^+$ starts at $j_1^-\le j_{\nu,1}$ (positively double-counting $(j_1^-,j_1^+]$), and the lower bound $i_{\mathrm{m},2}^-$ integrates strictly over $[0,j_1^-]\subset[0,j_{\nu,1}]$ where $\Lambda_d(u)>0$. On each $p$-box $[p_a,p_b]\subset[d-4,d-1)$, let
+  \[
+    \mathrm{tgt}_- \;:=\; \begin{cases} 1, & p_a < d-2, \\ \max(1, R_d^-(p_a)), & p_a \ge d-2 \end{cases}
+  \]
+  (a valid lower bound on $\max(1,R_d(p))$ across $[p_a,p_b]$ because $R_d$ is strictly increasing on $[p_*(d),d-1)$ by Theorem~\ref{thm:phase}(a)), and let $i_{\mathrm{m},2}^-$ be the cell-wise exact-$\Q$ lower bound on $2^{p/2}\int_0^{j_1^-}u^{p-1}\Lambda_d(u)^2\,du/\Psi_G(d,p)$.
+  \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+    \item \emph{Near-$2$ regime $q\in[2,q_*]$ ($q_*\in[2.1,2.45]$):} Apply Lemma~\ref{lem:uncond_convex} with $\alpha_1(u)=-\ln E_d(u)$ and H\"older pivot exponent $q_h=3$. Using $R_d(p)\le R_d^+:=\max(R_d^+(p_a),R_d^+(p_b))$ on any box with $p_b<d-1$ (by strict quasiconvexity of $R_d$, Theorem~\ref{thm:phase}(a)), exact subtraction $2^{p/2}T_2/\Psi_G = R_d - 2^{p/2}I_{\mathrm{m},2}/\Psi_G$ yields
+    \[
+      \frac{2^{p/2}T_2}{\max(\Psi_G,\Psi_{\ntwo})}
+      \;\le\; \min\!\left(\frac{R_d^+ - i_{\mathrm{m},2}^-}{\mathrm{tgt}_-},\;\; 1 - \frac{i_{\mathrm{m},2}^-}{\max(1,R_d^+)}\right),
+    \]
+    while on the top box touching $p\to(d-1)^-$ we simply use $2^{p/2}T_2/\max(\Psi_G,\Psi_{\ntwo})\le 1$ (no pole at $p=d-1$ since $q_*>2$ and $T_3$ is finite at $p=d-1$!).
+    \item \emph{Intermediate regime $q\in[q_*,8]$:} On each box $[p_a,p_b]\times[q_a,q_b]$, we certify
+    \[
+      \min\!\bigl(M(d,p_a,q_b),\; I_{\mathrm{m},1\text{-zero}}^+\bigr) + T_{j_3}^+ \;<\; \mathrm{CEIL}\cdot\mathrm{tgt}_-,
+    \]
+    where $I_{\mathrm{m},1\text{-zero}}^+$ denotes the cell-wise upper bound on $q_b^{p_b/2}\int_0^{j_1^+}u^{p-1}E_d(u)^{q_a}\,du/\Psi_G^-(p_a,p_b)$.
+    \item \emph{Asymptotic tail $q\in[8,\infty)$:} Check \texttt{C08, C09} verifies all three decay thresholds $\frac{(d-1)/2+1}{|\ln M_2^+|}<8$, $\frac{(d-1)/2+1}{|\ln M_3^+|}<8$, and $\frac{(d-1)/2+1}{|\ln \rho_{d,3}^+|}<8$ (so $q\mapsto q\,T_{j_3}^+(q)$ decreases strictly on $[8,\infty)$) together with $8\,T_{j_3}^+(p_a,p_b,8,8) < c_{d,d-4,8}$ (Lemma~\ref{lem:gamma_main}~\eqref{eq:gamma_saving}).
+  \end{itemize}
+\end{enumerate}
+Every single dimension $5\le d\le 20$ passes with strict $\ge 0.4\%$ headroom across adaptive exact-$\Q$ partitions covering all of $[d-4,d-1)\times[2,8]$ together with strict analytic exponential tail domination on $[8,\infty)$ (checks \texttt{C08, C09}; complete 16-dimension summary in Table~\ref{tab:continuum} and grid schedules in Appendix~\ref{app:kernel}). This completes the proof of Theorem~\ref{thm:main}. \qed
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig2_ball_holder_and_sonine.png}
+  \caption{(a) Normalized Ball--H\"older functional $\Psi_{d,p_*(d)}(1/q)/\Psi_G(d,p_*(d))$ at the critical transition $p=p_*(d)$ for $d\in\{5,8,16,38\}$, attaining $1$ at $q=2$ and $q\to\infty$ with a strict interior dip. (b) Direct $d$-dependent Robbins--Stirling bounds $B_1(d), B_{2a}(d), B_{2b}(d)<1$ for $d\ge 38$ computed with the $d$-dependent tail rate $t_{3,G}(d)^{1/d}\to 2/e$ (converging to $4e^{-3/2}\approx 0.8925$ for $B_1,B_{2a}$ and $2^{9/2}e^{-27/8}\approx 0.7745$ for $B_{2b}$); the uniform $d$-independent envelopes of Section~\ref{sec:d_ge_38} (using the uniform rate $-0.3052$) lie slightly higher, converging to $e^{-0.1104}\approx 0.8955$ and $e^{-0.2484}\approx 0.7801$.}
+  \label{fig:bh_sonine}
+\end{figure}
+
+\subsection{Proof of Corollary~\ref{cor:polyball}: Unified sharp polyball slicing}
+
+\begin{proof}[Proof of Corollary~\ref{cor:polyball}]
+If $a=\pm e_k$ has only one nonzero coordinate, then $(B_2^m)^n\cap H_a$ is isometric to $(B_2^m)^{n-1}$, so the normalized section volume equals $1 = \E[\norm{\xi_k}^{-m}] < G(m+2,m)$. Assume now that $a\in S^{n-1}$ has at least two nonzero coordinates, and let $X_1,\dots,X_n$ be independent uniform random vectors in the unit Euclidean ball $B_2^m\subset\R^m$ ($m\ge 2$). By the classical projection identity between $S^{m+1}$ and $B_2^m$ \cite{OleszkiewiczPelczynski2000,Brzezinski2013}, the Fourier transform of the uniform measure on $B_2^m$ coincides with the spherical characteristic function $\Lambda_{m+2}(u)$ of $S^{m+1}\subset\R^{m+2}$:
+\[
+  \E_{X\sim\mathrm{Unif}(B_2^m)}\!\left[e^{i\langle t, X\rangle}\right]
+  \;=\; \Gamma\!\left(\frac{m}{2}+1\right)\left(\frac{2}{\norm{t}}\right)^{m/2} J_{m/2}(\norm{t})
+  \;=\; \Lambda_{m+2}(\norm{t}).
+\]
+Since at least two coordinates $a_i$ are nonzero and $|\Lambda_{m+2}(u)|=O(u^{-(m+1)/2})$, the product $\prod_{i=1}^n \Lambda_{m+2}(a_i\norm{t})$ lies in $L^1(\R^m)$. Applying multivariate Fourier inversion to the density at $0$ of $\sum_{i=1}^n a_i X_i$, multiplying by $\operatorname{vol}_m(B_2^m)=\pi^{m/2}/\Gamma(\frac{m}{2}+1)$, and converting to spherical coordinates on $\R^m$ (surface measure $2\pi^{m/2}/\Gamma(\frac{m}{2})$) yields
+\begin{align*}
+  \frac{\operatorname{vol}_{m(n-1)}\!\bigl((B_2^m)^n\cap H_a\bigr)}{\operatorname{vol}_m(B_2^m)^{n-1}}
+  &= \frac{\pi^{m/2}}{\Gamma(\frac{m}{2}+1)}\cdot\frac{1}{(2\pi)^m}\cdot\frac{2\pi^{m/2}}{\Gamma(\frac{m}{2})}\int_0^\infty r^{m-1}\prod_{i=1}^n \Lambda_{m+2}(a_i r)\,dr \\
+  &= \frac{2^{1-m}}{\Gamma(\frac{m}{2})\,\Gamma(\frac{m}{2}+1)}\int_0^\infty r^{m-1}\prod_{i=1}^n \Lambda_{m+2}(a_i r)\,dr
+  \;=\; I_{m+2,-m}(a),
+\end{align*}
+since $c_{m+2,-m} = 2^{1-m}/(\Gamma(\frac{m}{2})\Gamma(\frac{m}{2}+1))$ (Lean \texttt{th29, th30}). By Theorem~\ref{thm:main} (for $m\ge 3$, $d\ge 5$) and \cite{ChasapisSinghTkocz2024} (for $m=2$, $d=4$), $I_{m+2,-m}(a)\le\max(G(m+2,m),\ntwo(m+2,m))$. By Theorem~\ref{thm:phase}(b), $R_{m+2}(m)<1$ strictly for every $m\ge 3$ and $R_{m+2}(m)=1\iff m=2$, yielding the exact constant $G(m+2,m) = (\frac{m+2}{2})^{m/2}/\Gamma(\frac{m}{2}+1)$ (Figure~\ref{fig:caseA}(b)).
+\end{proof}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig3_caseA_and_polyball_slicing.png}
+  \caption{(a) Case~A hypergeometric shell profile $\Phi_{5,-2.5}(u)$ versus the concave tangent at $u_0=\frac{1}{2}$ and the global fourth-moment quadratic majorant $Q(u)=A-c_1 u+c_2 u^2$. (b) Exact polyball volume-slice ratio $R_{m+2}(m)$ across $(B_2^m)^n$, demonstrating unique polydisc coincidence $R_4(2)=1$ at $m=2$ and exponential Gaussian dominance $R_{m+2}(m)<1$ for all $m\ge 3$.}
+  \label{fig:caseA}
+\end{figure}
+
+% =============================================================================
+\section{Five-Layer Formal and Exact-\texorpdfstring{$\Q$}{Q} Verification Architecture}
+\label{sec:verification}
+
+Every finite-dimensional continuum certificate and rational/algebraic structural inequality in this work is verified by five independent layers, packaged publicly under the MIT license at \texttt{https://github.com/lluiseriksson/spherical-khintchine-all-d}:
+{\sloppy
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{AST-pure zero-float exact-$\Q$ verifier (\texttt{scripts/\allowbreak verify\_zero\_float.py}, 12/12 checks \texttt{C01}--\texttt{C12}):} Uses exclusively \texttt{fractions.Fraction} and pure integer bit-shift relative-precision outward rounding ($80$ significant bits), with zero float literals, zero \texttt{ast.Div} (\texttt{/}), zero \texttt{ast.Pow} (\texttt{**}), and zero imports of \texttt{math}, \texttt{decimal}, \texttt{numpy}, \texttt{scipy}, or \texttt{mpmath} (self-audited in \texttt{C12}). Emits a SHA-256-fingerprinted \texttt{MANIFEST.json}.
+  \item \textbf{Constructive \texttt{Init}-only Lean~4.36.0 formalization (\texttt{lean/\allowbreak SphericalKhintchineAllD.lean} and \texttt{lean/\allowbreak AuditAxioms.lean}):} $60$ machine-checked theorems (\texttt{th01}--\texttt{th60}) formalizing the rational and algebraic structural side-conditions of the proof: radial Laplacian/Bilaplacian sign windows, Euler convergence conditions, Pochhammer shell and concavity signs, completing-the-square identities, polydisc-slicing uniqueness, Case~A two-step growth ($d\ge 10$), Sturm/Liouville--Green potential numerator and derivative negativity (\texttt{th57, th58}), $d=2$ convexity sign (\texttt{th59}), Step~3 envelope $d$-derivative negativity (\texttt{th60}), quadratic linearization, Robbins cancellation and rate margins, and the three-regime partition of $d\ge 5$. Compiles cleanly under \texttt{lake build} and \texttt{lean -DwarningAsError=true} with zero \texttt{sorry}, zero \texttt{Classical.choice}, zero \texttt{Lean.ofReduceBool}, and zero \texttt{Lean.trustCompiler}. (The analytic Bessel, Fourier, and Gamma steps are proved by hand in Sections~\ref{sec:phase}--\ref{sec:proof_main} and enclosed rigorously in Layer~1.)
+  \item \textbf{Adversarial 40-digit \texttt{mpmath} and Fourier test suite (\texttt{tests/\allowbreak test\_adversarial.py}, 6/6 tests):} Independently verifies $p_*(d)$ and $(d-1)-p_*(d)\sim\sqrt{d/(2\pi)}(2/e)^{d/2}$ to $40$ decimal digits up to $d=160$, stress-tests the full spherical Khintchine inequality over random weights $a\in S^{n-1}$ by direct Fourier quadrature, and runs a SHA-256 tamper negative control on \texttt{MANIFEST.json}.
+  \item \textbf{Reproducible STIX figure pipeline (\texttt{scripts/\allowbreak make\_figures.py}):} Generates Figures~\ref{fig:phase}--\ref{fig:caseA} at $300$~DPI directly from the exact formulas.
+  \item \textbf{Programmatically generated standalone reference tables (Appendices~\ref{app:tables}--\ref{app:kernel}):} Exact rational enclosures rendered directly from \texttt{MANIFEST.json} via \texttt{scripts/\allowbreak render\_appendix\_tables.py} with zero manual transcription.
+\end{enumerate}
+}
+
+% =============================================================================
+\section{Discussion and Open Problems}
+\label{sec:open}
+
+Theorem~\ref{thm:main} completes the sharp negative-moment spherical Khintchine classification across all Euclidean spheres $S^{d-1}$ ($d\ge 3$) and reveals two structural phenomena: the unique coincidence of Haagerup's phase transition with volume slicing at $d=4$ ($S^3$), and the exponential collapse $(d-1)-p_*(d)\sim\sqrt{d/(2\pi)}(2/e)^{d/2}$ showing that the two-point extremizer survives only in an exponentially thin boundary layer as $d\to\infty$. Three natural problems remain open:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Purely analytic lowering of $d_0=38$:} Our zero-integral Sturm--Liouville--Green--Robbins proof closes all $d\ge 38$ without numerical quadrature. Finding an elementary closed-form refinement of Lemma~\ref{lem:gamma_main} that lowers $d_0$ directly to $5$ would yield a single computer-free proof across all $d\ge 5$.
+  \item \textbf{Positive-moment spherical phase transition $p_0(d)$:} While negative moments exhibit an exponential collapse of $p_*(d)\to d-1$, the exact positive-moment transition $p_0(d)\in(0,2)$ (where $\E[\norm{G_d}^p]=\E[\norm{(\xi_1+\xi_2)/\sqrt{2}}^p]$) remains open for general $d\ge 3$ \cite{Konig2014,ChasapisSinghTkocz2024}.
+  \item \textbf{Non-Euclidean $\ell_q^d$ spheres and $p$-balls:} Extending the Laplace sign-change and unconditional log-linearized convexity methods to $\ell_q^d$-isotropic vectors ($q\neq 2$) and non-Euclidean polyball sections remains wide open.
+\end{enumerate}
+
+\appendix
+\section{Certified Exact-\texorpdfstring{$\Q$}{Q} Reference Tables}
+\label{app:tables}
+
+\input{appendix_tables}
+
+\section{Exact-\texorpdfstring{$\Q$}{Q} Transcendental Kernel and Finite-Dimensional Schedules}
+\label{app:kernel}
+
+\input{appendix_kernel}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
