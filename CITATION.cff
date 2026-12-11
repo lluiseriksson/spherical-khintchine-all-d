@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+title: "Complete All-Dimension Sharp Negative-Moment Spherical Khintchine Inequalities, the Exact Exponential Haagerup Phase Transition p_*(d), and Uniqueness of Polydisc Slicing"
+message: "If you use this software or formalization, please cite this work."
+type: software
+authors:
+  - given-names: Lluis
+    family-names: Eriksson
+    affiliation: Independent Researcher
+date-released: 2026-12-10
+license: MIT
+repository-code: "https://github.com/lluiseriksson/spherical-khintchine-all-d"
